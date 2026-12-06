@@ -44,17 +44,20 @@ nav.tabs a.active, nav.tabs a:hover{background:var(--navy-2); color:#fff;}
 .stat .n{font-family:'DM Sans'; font-weight:800; font-size:2.4rem; line-height:1; color:var(--navy);}
 .stat .l{color:var(--text-muted); font-size:.88rem; max-width:200px; margin-top:4px;}
 
-/* hero orbit — arreglo disperso de tarjetas alrededor del titular, tipo Atelier Meridien */
-.hero-orbit{position:relative; min-height:420px; padding-top:10px;}
-.hero-orbit .orbit-center{position:relative; z-index:2; max-width:760px;}
-.orbit-stat{position:absolute; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px 20px; width:176px; box-shadow:0 18px 40px -22px rgba(8,32,47,.35); transition:transform .3s ease; z-index:1;}
-.orbit-stat:hover{transform:scale(1.05) rotate(0deg) !important;}
-.orbit-stat:nth-of-type(1){top:-6px; right:2%; transform:rotate(-5deg);}
-.orbit-stat:nth-of-type(2){top:46%; right:18%; transform:rotate(6deg);}
-.orbit-stat:nth-of-type(3){top:88%; right:-1%; transform:rotate(-3deg);}
+/* hero orbit — tarjetas escalonadas y rotadas junto al titular, tipo Atelier Meridien (en flujo normal, sin solapar) */
+.hero-orbit{display:grid; grid-template-columns:1.35fr .9fr; gap:28px; align-items:start;}
+.hero-orbit .orbit-center{max-width:620px;}
+.orbit-stats{display:flex; flex-direction:column; gap:20px; padding-top:6px;}
+.orbit-stat{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px 20px; box-shadow:0 18px 40px -22px rgba(8,32,47,.35); transition:transform .3s ease;}
+.orbit-stat:hover{transform:scale(1.04) rotate(0deg) !important;}
+.orbit-stats .orbit-stat:nth-child(1){transform:rotate(-4deg); align-self:flex-end; width:84%;}
+.orbit-stats .orbit-stat:nth-child(2){transform:rotate(3deg); align-self:flex-start; width:88%;}
+.orbit-stats .orbit-stat:nth-child(3){transform:rotate(-2deg); align-self:center; width:92%;}
 @media (max-width:860px){
-  .hero-orbit{min-height:auto;}
-  .orbit-stat{position:static; transform:none !important; width:auto; margin-top:12px;}
+  .hero-orbit{display:block;}
+  .hero-orbit .orbit-center{max-width:none;}
+  .orbit-stats{margin-top:24px;}
+  .orbit-stats .orbit-stat{transform:none !important; width:auto !important; align-self:stretch !important;}
 }
 
 /* grandes afirmaciones centradas, tipo cita editorial */
