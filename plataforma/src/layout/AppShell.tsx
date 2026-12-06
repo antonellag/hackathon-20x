@@ -43,6 +43,28 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
 
         <div className="shell-main">
+          <div className="mobile-topbar">
+            <div className="mobile-topbar-row">
+              <div className="mobile-logo">
+                <img src="/logo-ba-mark.webp" alt="Buenos Aires" />
+              </div>
+              <div className="mobile-profile">
+                <div className="avatar">{initials}</div>
+                <button className="mobile-logout" title="Cerrar sesión" onClick={doLogout}>
+                  <IconLogout />
+                </button>
+              </div>
+            </div>
+            <nav className="mobile-nav">
+              <NavLink to="/" end className={({ isActive }) => `icon-btn${isActive ? ' active' : ''}`} title="Inicio">
+                <IconHome />
+              </NavLink>
+              <NavLink to="/escuelas" className={({ isActive }) => `icon-btn${isActive ? ' active' : ''}`} title="Escuelas">
+                <IconSchool />
+              </NavLink>
+            </nav>
+          </div>
+
           <header className="shell-topbar">
             <div>
               <span className="date" style={{ textTransform: 'capitalize' }}>{TODAY}</span>
