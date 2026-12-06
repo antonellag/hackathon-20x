@@ -66,6 +66,46 @@ function buildStudents(schoolId: string, count: number, seedOffset: number): Stu
 
 export const students: Student[] = schools.flatMap((s, i) => buildStudents(s.id, 6 + (i % 3), i));
 
+// Caso testigo: recorre las 5 etapas completas del proceso (línea de base, prevención,
+// detección temprana, intervención con derivación por causa y SLA, y reinserción tras
+// ausencia prolongada), para poder mostrar el flujo de punta a punta en la demo.
+const flagship: Student = {
+  id: 'sc-12-al-1',
+  schoolId: 'sc-12',
+  nombre: 'Thiago Medina',
+  curso: '2° "A"',
+  riesgo: 'bajo',
+  ausentismo: 14,
+  etapaActual: 'reinsercion',
+  causa: 'Cuidado familiar',
+  historial: [
+    { fecha: 'Inicio de ciclo lectivo (hace 9 meses)', texto: 'Etapa 0 · Línea de base: ficha de riesgo inicial completada por el equipo de orientación. Antecedente de ausentismo el año anterior y responsabilidad de cuidado de un hermano menor. Clasificado en riesgo medio.' },
+    { fecha: 'Hace 7 meses', texto: 'Etapa 1 · Prevención: incluido en el reporte mensual proactivo a la familia. El equipo de orientación mantiene contacto preventivo periódico por el riesgo social ya conocido desde la línea de base.' },
+    { fecha: 'Hace 10 semanas', texto: 'Etapa 2 · Detección temprana: el sistema marca el caso automáticamente. Disparador: patrón de 3 faltas en 30 días, concentradas los lunes.' },
+    { fecha: 'Hace 10 semanas', texto: 'Etapa 2 · Preceptor contacta a la familia dentro de las 48 horas (SLA cumplido). Causa real registrada: cuidado familiar — Thiago cuida a su hermano menor los lunes.' },
+    { fecha: 'Hace 9 semanas', texto: 'Etapa 2 · El sistema cruza asistencia + causa + rendimiento + conducta. Nivel de riesgo: alto. El caso deriva automáticamente a Intervención.' },
+    { fecha: 'Hace 9 semanas', texto: 'Etapa 3 · Derivado a Promotores de Educación (visita domiciliaria) por causa social/familiar. SLA de primera respuesta: 10 días hábiles.' },
+    { fecha: 'Hace 5 semanas', texto: 'Thiago falta 15 días corridos: el hermano a cargo atraviesa una complicación de salud y no tiene con quién quedarse por las mañanas.' },
+    { fecha: 'Hace 3 semanas', texto: 'Etapa 4 · Reinserción: vuelve a clases tras la ausencia prolongada. Reunión de regreso registrada con la familia en la primera semana.' },
+    { fecha: 'Hace 1 semana', texto: 'Etapa 4 · Seguimiento reforzado (chequeo semanal): asistencia estable desde el regreso, sin faltas los lunes.' },
+    { fecha: 'Hace 2 días', texto: 'Etapa 4 · A 4 semanas del regreso la asistencia se mantiene estable. Caso en vías de cierre; una semana más de seguimiento reforzado antes de volver a Prevención (Etapa 1).' },
+  ],
+  intervenciones: [
+    { fecha: 'Hace 8 semanas', tipo: 'Visita domiciliaria', responsable: 'Promotor de Educación', descripcion: 'Primera visita a la familia dentro del plazo de SLA. Se detecta que el hermano menor no tiene vacante en jardín cercano; se inicia gestión conjunta con Ciudadanía Porteña para apoyo económico y búsqueda de vacante.' },
+    { fecha: 'Hace 6 semanas', tipo: 'Revisión quincenal', responsable: 'Promotor de Educación', descripcion: 'Primera revisión del plan: la vacante de jardín sigue en trámite. La asistencia de los lunes mejora levemente.' },
+    { fecha: 'Hace 4 semanas', tipo: 'Revisión quincenal', responsable: 'Promotor de Educación', descripcion: 'Vacante de jardín asignada para el hermano menor. La asistencia de los lunes se normaliza. Tras 2 ciclos de revisión el riesgo baja de alto a medio y el caso no escala a dirección.' },
+    { fecha: 'Hace 3 semanas', tipo: 'Reunión de regreso', responsable: 'Orientador', descripcion: 'Reunión con la familia en la primera semana de vuelta. La causa original (cuidado del hermano) está resuelta: ya asiste al jardín. Se arma un plan de nivelación en Matemática y Lengua.' },
+    { fecha: 'Hace 2 semanas', tipo: 'Tutoría de recuperación', responsable: 'Profesor de Matemática', descripcion: 'Tutoría de nivelación generada a partir de la planificación de contenidos ya cargada por el profesor. Primera semana con buena respuesta de Thiago.' },
+  ],
+  notas: [
+    { fecha: 'Hace 6 días', autor: 'Orientador', texto: 'Familia agradece el acompañamiento; el hermano menor ya asiste a jardín, lo que estabiliza la rutina de la mañana y la asistencia de Thiago.' },
+    { fecha: 'Hace 2 semanas', autor: 'Profesor de Matemática', texto: 'Buena predisposición en la tutoría de recuperación; va a ritmo para cerrar la brecha de contenidos antes de fin de trimestre.' },
+  ],
+};
+
+const flagshipIdx = students.findIndex((s) => s.id === flagship.id);
+if (flagshipIdx !== -1) students[flagshipIdx] = flagship;
+
 export function schoolById(id: string): School | undefined {
   return schools.find((s) => s.id === id);
 }
