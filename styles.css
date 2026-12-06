@@ -245,6 +245,28 @@ footer{border-top:1px solid var(--border); padding:28px 0; color:var(--text-mute
 .mockup-field .bar{flex:0 0 auto; width:110px; height:6px; border-radius:9999px; background:var(--border); position:relative; overflow:hidden;}
 .mockup-field .bar > span{position:absolute; inset:0; border-radius:9999px; background:var(--navy-2);}
 
+/* mockup de flujo: secuencia de pasos con íconos (pensado para entenderse sin leer), unidos por un
+   conector animado que simula datos circulando de un paso al siguiente, y rematado por un
+   callout "Qué produce" que explica el resultado concreto de la etapa */
+.flow-steps{display:flex; align-items:flex-start; gap:0;}
+.flow-step{flex:1 1 0; display:flex; flex-direction:column; align-items:center; text-align:center; gap:9px; padding:0 2px;}
+.flow-icon{width:44px; height:44px; border-radius:13px; background:var(--surface-soft); color:var(--navy-2); display:flex; align-items:center; justify-content:center; flex:0 0 auto;}
+.flow-icon svg{width:21px; height:21px;}
+.flow-label{font-size:.74rem; font-weight:700; color:var(--navy); line-height:1.25;}
+.flow-connector{position:relative; flex:0 0 26px; height:2px; background:var(--border); margin-top:22px; overflow:visible;}
+.flow-connector::after{content:""; position:absolute; top:50%; left:0; width:7px; height:7px; border-radius:50%; background:var(--yellow); transform:translateY(-50%); animation:flow-pulse-x 2.6s ease-in-out infinite;}
+@keyframes flow-pulse-x{0%{left:0%; opacity:0;}12%{opacity:1;}88%{opacity:1;}100%{left:100%; opacity:0;}}
+.flow-output{margin-top:18px; padding-top:16px; border-top:1px solid var(--border);}
+.flow-output-label{display:block; font-weight:800; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--navy-2); margin-bottom:6px;}
+.flow-output p{font-size:.86rem; color:var(--navy); margin:0; max-width:none;}
+@media (max-width:640px){
+  .flow-steps{flex-direction:column; align-items:stretch; gap:2px;}
+  .flow-step{flex-direction:row; text-align:left; justify-content:flex-start; padding:6px 0;}
+  .flow-connector{flex:0 0 auto; width:2px; height:18px; margin:0 0 0 21px;}
+  .flow-connector::after{top:0; left:50%; width:7px; height:7px; transform:translateX(-50%); animation:flow-pulse-y 2.6s ease-in-out infinite;}
+}
+@keyframes flow-pulse-y{0%{top:0%; opacity:0;}12%{opacity:1;}88%{opacity:1;}100%{top:100%; opacity:0;}}
+
 /* mockup etapa 1: resumen mensual tipo chat, con confirmación de la familia */
 .mockup-chat{background:var(--surface-soft); border-radius:14px; padding:16px;}
 .chat-bubble{background:#fff; border-radius:12px; border-top-left-radius:2px; padding:12px 14px; font-size:.85rem; box-shadow:0 10px 20px -14px rgba(8,32,47,.3); max-width:94%;}
