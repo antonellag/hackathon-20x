@@ -37,8 +37,10 @@
 
   header.topnav{position:sticky; top:0; z-index:30; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--border);}
   .topnav-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:1040px; margin:0 auto; padding:14px 24px; flex-wrap:wrap;}
-  .brand{display:flex; align-items:center; gap:10px; font-family:'Archivo'; font-weight:800; font-size:1.05rem; color:var(--navy);}
-  .brand .mark{font-weight:800; font-size:1.3rem; background:linear-gradient(180deg, #f0c84e 0%, #7fc1e8 100%); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .brand{display:flex; align-items:center; gap:14px; font-family:'Archivo'; font-weight:800; font-size:1.05rem; color:var(--navy);}
+  .brand img{height:30px; width:auto; display:block;}
+  .brand .divider{width:1px; height:24px; background:var(--border);}
+  .brand .proposal-tag{font-family:'Archivo'; font-weight:600; font-size:.68rem; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted); background:var(--surface-soft); padding:3px 9px; border-radius:9999px;}
   nav.tabs{display:flex; gap:4px;}
   nav.tabs a{font-family:'Archivo'; font-weight:700; font-size:.92rem; color:var(--text-muted); text-decoration:none; padding:8px 16px; border-radius:9999px;}
   nav.tabs a.active, nav.tabs a:hover{background:var(--navy-2); color:#fff;}
@@ -97,7 +99,7 @@
 
 <header class="topnav">
   <div class="topnav-inner">
-    <div class="brand"><span class="mark">BA</span> Sistema Presente</div>
+    <div class="brand"><img src="assets/logo-ba.jpg" alt="Buenos Aires Ciudad"><span class="divider"></span> Sistema Presente <span class="proposal-tag">propuesta</span></div>
     <nav class="tabs" id="navtabs">
       <a href="#pitch" class="active">Pitch</a>
       <a href="#proyecto">Proyecto</a>
