@@ -25,20 +25,22 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="app-shell">
       <div className="shell-inner">
-        <nav className="icon-rail">
+        <div className="rail-col">
           <div className="rail-logo">
             <img src="/logo-ba-mark.webp" alt="Buenos Aires" />
           </div>
-          <NavLink to="/" end className={({ isActive }) => `icon-btn${isActive ? ' active' : ''}`} title="Inicio">
-            <IconHome />
-          </NavLink>
-          <NavLink to="/escuelas" className={({ isActive }) => `icon-btn${isActive ? ' active' : ''}`} title="Escuelas">
-            <IconSchool />
-          </NavLink>
-          <button className="icon-btn" title="Cerrar sesión" onClick={doLogout}>
-            <IconLogout />
-          </button>
-        </nav>
+          <nav className="icon-rail">
+            <NavLink to="/" end className={({ isActive }) => `icon-btn${isActive ? ' active' : ''}`} title="Inicio">
+              <IconHome />
+            </NavLink>
+            <NavLink to="/escuelas" className={({ isActive }) => `icon-btn${isActive ? ' active' : ''}`} title="Escuelas">
+              <IconSchool />
+            </NavLink>
+            <button className="icon-btn" title="Cerrar sesión" onClick={doLogout}>
+              <IconLogout />
+            </button>
+          </nav>
+        </div>
 
         <div className="shell-main">
           <header className="shell-topbar">
