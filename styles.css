@@ -147,3 +147,27 @@ footer{border-top:1px solid var(--border); padding:28px 0; color:var(--text-mute
   body{opacity:1;}
   .reveal{opacity:1; transform:none;}
 }
+
+/* intro loader — anillo de fotos (CABA + colegios) que gira y da paso a la pantalla principal */
+.intro-loader{position:fixed; inset:0; z-index:9999; background:#fff; display:flex; align-items:center; justify-content:center; animation:loader-out .7s ease 2.1s forwards;}
+@keyframes loader-out{to{opacity:0; visibility:hidden;}}
+.intro-stage{position:relative; width:min(78vw,440px); height:min(78vw,440px);}
+.intro-ring-rotator{position:absolute; inset:0; animation:ring-spin 2.1s cubic-bezier(.22,.85,.35,1) forwards;}
+@keyframes ring-spin{from{transform:rotate(0deg);} to{transform:rotate(340deg);}}
+.intro-photo{position:absolute; top:50%; left:50%; width:19%; aspect-ratio:1/1; margin:-9.5%; border-radius:14px; overflow:hidden; box-shadow:0 12px 26px -12px rgba(8,32,47,.45); transform:rotate(calc(var(--i) * 45deg)) translate(min(34vw,190px)) rotate(calc(var(--i) * -45deg));}
+.intro-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+.intro-center{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; z-index:2;}
+.intro-center img{height:40px; width:auto; margin-bottom:10px;}
+.intro-center .cap{font-family:'DM Sans'; font-weight:800; font-size:1.05rem; color:var(--navy);}
+
+/* sección de foto principal, tipo "ficha de exhibición" editorial */
+.photo-feature{padding:0 0 64px;}
+.feature-info{display:flex; flex-wrap:wrap; gap:16px 28px; align-items:center; justify-content:space-between; max-width:1040px; margin:0 auto; padding:20px 24px 26px; border-top:1.5px solid var(--navy);}
+.feature-label{display:block; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted); font-weight:700; margin-bottom:3px;}
+.feature-link{font-weight:700; text-decoration:underline; text-underline-offset:3px; white-space:nowrap;}
+.feature-photo{position:relative; width:100%; aspect-ratio:16/7; overflow:hidden; background:var(--surface-soft);}
+.feature-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+.feature-badge{position:absolute; top:20px; left:24px; z-index:2;}
+@media (max-width:640px){
+  .feature-photo{aspect-ratio:4/5;}
+}

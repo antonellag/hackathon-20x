@@ -2,6 +2,24 @@ document.addEventListener('DOMContentLoaded', function () {
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var items = document.querySelectorAll('.reveal');
 
+  // loader de inicio: anillo de fotos que gira y da paso a la pantalla principal
+  var loader = document.getElementById('intro-loader');
+  if (loader) {
+    if (reduceMotion) {
+      loader.style.display = 'none';
+    } else {
+      document.documentElement.style.overflow = 'hidden';
+      var cleanup = function () {
+        loader.style.display = 'none';
+        document.documentElement.style.overflow = '';
+      };
+      loader.addEventListener('animationend', function (e) {
+        if (e.target === loader) cleanup();
+      });
+      setTimeout(cleanup, 3200); // red de seguridad
+    }
+  }
+
   function setFinal(el) {
     if (el.classList.contains('count')) setCountFinal(el);
     el.querySelectorAll('.count').forEach(setCountFinal);
