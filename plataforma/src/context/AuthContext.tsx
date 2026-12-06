@@ -7,7 +7,7 @@ export interface GovUser {
 }
 
 const DEFAULT_USER: GovUser = {
-  nombre: 'Shyed Falcón',
+  nombre: 'Camila Rodríguez',
   cargo: 'Analista de seguimiento',
   area: 'Subsecretaría de Gestión Educativa — GCBA',
 };
