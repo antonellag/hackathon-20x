@@ -14,14 +14,16 @@ import {
 import { ETAPA_LABELS, ETAPA_ORDER, type EtapaKey, type School } from '../data/types';
 import type { WeekPoint } from '../data/mock';
 
-const RISK_COLOR = { alto: '#e2574c', medio: '#eeb94a', bajo: '#3fae66' } as const;
+// Gama azul/cian única para todo el módulo de insights.
+const RISK_COLOR = { alto: '#0b3d63', medio: '#1382ad', bajo: '#8fe0ea' } as const;
 const ETAPA_COLOR: Record<EtapaKey, string> = {
-  deteccion: '#151319',
-  alerta: '#f0bf4c',
-  contacto: '#8a5a00',
-  intervencion: '#1f7a3c',
-  reinsercion: '#7c7a89',
+  deteccion: '#0b3d63',
+  alerta: '#0e5c8c',
+  contacto: '#1382ad',
+  intervencion: '#22b2c9',
+  reinsercion: '#5fc9d6',
 };
+const TREND_LINE_COLOR = '#0e6ba8';
 
 function TooltipCard({ label, value }: { label: string; value: string }) {
   return (
@@ -99,7 +101,7 @@ export function AusentismoTrendChart({ data }: { data: WeekPoint[] }) {
             active && payload?.length ? <TooltipCard label={String(label)} value={`${payload[0].value}% ausentismo`} /> : null
           }
         />
-        <Line type="monotone" dataKey="ausentismo" stroke="#e2574c" strokeWidth={2.5} dot={{ r: 3, fill: '#e2574c', strokeWidth: 0 }} activeDot={{ r: 5 }} />
+        <Line type="monotone" dataKey="ausentismo" stroke={TREND_LINE_COLOR} strokeWidth={2.5} dot={{ r: 3, fill: TREND_LINE_COLOR, strokeWidth: 0 }} activeDot={{ r: 5 }} />
       </LineChart>
     </ResponsiveContainer>
   );
@@ -152,13 +154,11 @@ function mixHex(c1: string, c2: string, t: number) {
   return `rgb(${r},${g},${b})`;
 }
 
-// Escala semáforo: valor bajo (etapa estancada) = rojo, valor alto (progresando) = verde.
+// Escala secuencial en azul/cian: valor bajo (etapa estancada) = celeste pálido, valor alto (progresando) = azul profundo.
 function heatColor(valor: number) {
-  const RED = '#e2574c';
-  const AMBER = '#eeb94a';
-  const GREEN = '#3fae66';
-  if (valor < 50) return mixHex(RED, AMBER, valor / 50);
-  return mixHex(AMBER, GREEN, (valor - 50) / 50);
+  const PALE = '#e1f0f5';
+  const DEEP = '#0b3d63';
+  return mixHex(PALE, DEEP, valor / 100);
 }
 
 export function EtapaHeatmap({ schools }: { schools: School[] }) {
@@ -182,7 +182,7 @@ export function EtapaHeatmap({ schools }: { schools: School[] }) {
                 const v = s.etapas[k].valor;
                 return (
                   <td key={k}>
-                    <div className="heatmap-cell" style={{ background: heatColor(v), color: '#151319' }}>
+                    <div className="heatmap-cell" style={{ background: heatColor(v), color: v >= 55 ? '#fff' : '#0b3d63' }}>
                       {v}%
                     </div>
                   </td>
