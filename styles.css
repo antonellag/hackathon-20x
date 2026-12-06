@@ -228,6 +228,7 @@ footer{border-top:1px solid var(--border); padding:28px 0; color:var(--text-mute
 /* mockup de métricas: donut + stat tiles */
 .mockup-stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:18px;}
 .mockup-stat{background:var(--surface-soft); border-radius:12px; padding:10px 12px;}
+.metrics-visual .mockup-stat{background:var(--surface);}
 .mockup-stat .n{font-weight:800; font-size:1.2rem; color:var(--navy);}
 .mockup-stat .l{font-size:.7rem; color:var(--text-muted);}
 .donut-row{display:flex; align-items:center; gap:22px;}
