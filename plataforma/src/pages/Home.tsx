@@ -58,7 +58,7 @@ export function Home() {
         <StatTile n={`${porRiesgo.bajo}`} l="Alumnos en riesgo bajo" />
       </div>
 
-      <div className="grid grid-2" style={{ marginBottom: 16, alignItems: 'start' }}>
+      <div className="grid grid-2" style={{ alignItems: 'start' }}>
         <Card title="Alumnos por etapa" action={<span className="pill-tag">{total} en total</span>}>
           <EtapaCountChart counts={porEtapa} />
         </Card>
@@ -67,7 +67,7 @@ export function Home() {
         </Card>
       </div>
 
-      <div className="grid grid-2" style={{ marginBottom: 16, alignItems: 'start' }}>
+      <div className="grid grid-2" style={{ alignItems: 'start' }}>
         <Card title="Tendencia de ausentismo CABA" action={<TrendPill tendencia="bajando" invert labels={{ subiendo: 'Empeorando', bajando: 'Mejorando', estable: 'Estable' }} />}>
           <AusentismoTrendChart data={trend} />
         </Card>

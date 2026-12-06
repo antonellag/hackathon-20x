@@ -25,24 +25,26 @@ export function AlumnoDetalle() {
 
   return (
     <>
-      <div className="breadcrumb">
-        <Link to="/escuelas">Escuelas</Link><span>/</span>
-        <Link to={`/escuelas/${school.id}`}>{school.nombre}</Link><span>/</span>
-        <span>{student.nombre}</span>
-      </div>
-      <div className="page-title-row">
-        <div>
-          <h1>{student.nombre}</h1>
-          <div className="sub">{student.curso} · {school.nombre}</div>
+      <div className="header-group">
+        <div className="breadcrumb">
+          <Link to="/escuelas">Escuelas</Link><span>/</span>
+          <Link to={`/escuelas/${school.id}`}>{school.nombre}</Link><span>/</span>
+          <span>{student.nombre}</span>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
-          <Badge riesgo={student.riesgo}>riesgo {student.riesgo}</Badge>
-          <Badge>{ETAPA_LABELS[student.etapaActual]}</Badge>
+        <div className="page-title-row">
+          <div>
+            <h1>{student.nombre}</h1>
+            <div className="sub">{student.curso} · {school.nombre}</div>
+          </div>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <Badge riesgo={student.riesgo}>riesgo {student.riesgo}</Badge>
+            <Badge>{ETAPA_LABELS[student.etapaActual]}</Badge>
+          </div>
         </div>
       </div>
 
       <div className="grid grid-2" style={{ alignItems: 'start' }}>
-        <div>
+        <div className="col-stack">
           <Card title="Histórico">
             <ul className="timeline">
               {student.historial.map((ev, i) => (
@@ -68,7 +70,7 @@ export function AlumnoDetalle() {
           </Card>
         </div>
 
-        <div>
+        <div className="col-stack">
           <Card title="Causa real">
             <p>{student.causa}</p>
           </Card>
