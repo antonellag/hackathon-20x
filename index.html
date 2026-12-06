@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Presente</title>
+<meta name="description" content="Un sistema de 5 etapas contra el ausentismo escolar en CABA, basado en evidencia internacional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* palette: BA institutional yellow accent on warm neutral surfaces; layout: continuous scroll landing, sticky nav with scroll-spy */
+  :root{
+    --bg:#faf8f3; --surface:#ffffff; --surface-2:#f1ede3; --text:#1c1a16; --text-muted:#5c574c;
+    --border:#e4ddcb; --accent:#ffc800; --accent-ink:#1c1a16; --accent-soft:#fff3c4;
+    --link:#6b4e00; --warn:#8a5a00;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#17150f; --surface:#211e16; --surface-2:#2a261b; --text:#f3efe3; --text-muted:#b8b09c;
+      --border:#3a3526; --accent:#ffc800; --accent-ink:#17150f; --accent-soft:#4a3c0a; --link:#ffd84d; --warn:#e4b35a;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#17150f; --surface:#211e16; --surface-2:#2a261b; --text:#f3efe3; --text-muted:#b8b09c;
+    --border:#3a3526; --accent:#ffc800; --accent-ink:#17150f; --accent-soft:#4a3c0a; --link:#ffd84d; --warn:#e4b35a;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--text); font-family:'Public Sans', system-ui, sans-serif; font-size:16px; line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Manrope', system-ui, sans-serif; text-wrap:balance; margin:0 0 .5em;}
+  a{color:var(--link);}
+  p{margin:0 0 1em; max-width:640px;}
+  .container{max-width:1040px; margin:0 auto; padding:0 24px;}
+  section{padding:88px 0;}
+  section.alt{background:var(--surface);}
+  .eyebrow{font-family:'Manrope'; font-weight:700; font-size:.78rem; letter-spacing:.07em; text-transform:uppercase; color:var(--warn);}
+
+  header.topnav{position:sticky; top:0; z-index:30; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--border);}
+  .topnav-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:1040px; margin:0 auto; padding:14px 24px; flex-wrap:wrap;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Manrope'; font-weight:800; font-size:1.05rem;}
+  .brand .dot{width:12px; height:12px; border-radius:3px; background:var(--accent); display:inline-block;}
+  nav.tabs{display:flex; gap:4px;}
+  nav.tabs a{font-family:'Manrope'; font-weight:700; font-size:.92rem; color:var(--text-muted); text-decoration:none; padding:8px 14px; border-radius:999px;}
+  nav.tabs a.active, nav.tabs a:hover{background:var(--surface-2); color:var(--text);}
+
+  /* hero */
+  .hero{padding:72px 0 64px;}
+  .hero h1{font-size:clamp(2.1rem, 4.5vw, 3.4rem); max-width:800px;}
+  .hero .lead{font-size:1.2rem; color:var(--text-muted); max-width:620px;}
+  .stat-row{display:flex; gap:40px; flex-wrap:wrap; margin-top:36px;}
+  .stat .n{font-family:'Manrope'; font-weight:800; font-size:2.6rem; line-height:1;}
+  .stat .l{color:var(--text-muted); font-size:.9rem; max-width:180px;}
+
+  .metric-row{display:flex; gap:28px; flex-wrap:wrap; margin-top:8px;}
+  .metric{min-width:150px;}
+  .metric .n{font-family:'Manrope'; font-weight:800; font-size:1.9rem;}
+  .metric .l{color:var(--text-muted); font-size:.88rem;}
+
+  .timeline{display:grid; gap:16px; margin-top:28px;}
+  .tl-item{display:grid; grid-template-columns:40px 1fr; gap:18px; position:relative;}
+  .tl-dot{width:40px; height:40px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-family:'Manrope'; font-weight:800; display:flex; align-items:center; justify-content:center;}
+  .tl-item:not(:last-child)::before{content:""; position:absolute; left:19px; top:40px; bottom:-16px; width:2px; background:var(--border);}
+  .tl-body{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px;}
+  .tl-body h4{margin-bottom:.25em;}
+  .tl-body .meta{color:var(--text-muted); font-size:.85rem;}
+
+  .team-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-top:20px; max-width:720px;}
+  .team-slot{border:1.5px dashed var(--border); border-radius:12px; padding:20px; text-align:center; color:var(--text-muted);}
+
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:16px;}
+  .pill{display:inline-block; font-family:'Manrope'; font-weight:700; font-size:.75rem; padding:3px 10px; border-radius:999px; background:var(--accent-soft); color:var(--warn);}
+  table{border-collapse:collapse; width:100%; font-size:.92rem;}
+  th,td{border-bottom:1px solid var(--border); text-align:left; padding:8px 10px; vertical-align:top;}
+  th{font-family:'Manrope'; font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; color:var(--text-muted);}
+  .tablewrap{overflow-x:auto;}
+  details{background:var(--surface); border:1px solid var(--border); border-radius:14px; margin-bottom:12px; padding:4px 22px;}
+  details summary{font-family:'Manrope'; font-weight:700; cursor:pointer; padding:14px 0;}
+  details[open] summary{color:var(--warn);}
+  details .inner{padding-bottom:16px;}
+  .sources{font-size:.85rem; color:var(--text-muted);}
+  .sources a{color:var(--link);}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center;}
+  .btn{font-family:'Manrope'; font-weight:700; text-decoration:none; padding:13px 24px; border-radius:10px; display:inline-block;}
+  .btn-primary{background:var(--accent); color:var(--accent-ink);}
+  .btn-ghost{background:transparent; border:1.5px solid var(--border); color:var(--text);}
+  .status-badge{font-family:'Manrope'; font-weight:700; font-size:.8rem; padding:4px 10px; border-radius:999px; background:var(--accent-soft); color:var(--warn);}
+  footer{border-top:1px solid var(--border); padding:28px 0; color:var(--text-muted); font-size:.85rem;}
+
+  @media (max-width:640px){
+    section{padding:56px 0;}
+    .stat-row, .metric-row{gap:22px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="dot"></span> Sistema Presente</div>
+    <nav class="tabs" id="navtabs">
+      <a href="#pitch" class="active">Pitch</a>
+      <a href="#proyecto">Proyecto</a>
+      <a href="#investigacion">Investigación</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== PITCH (landing, scroll continuo) ===================== -->
+  <section id="pitch" class="hero">
+    <div class="container">
+      <span class="eyebrow">Hackathon 20X — Educación</span>
+      <h1>El ausentismo escolar en CABA ya no es un problema menor.</h1>
+      <p class="lead">La respuesta oficial hasta ahora fue endurecer la sanción. La evidencia internacional dice que eso solo no alcanza.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="n">19,6%</div><div class="l">tasa de ausentismo en secundaria, 2025</div></div>
+        <div class="stat"><div class="n">9/10</div><div class="l">faltas que no están justificadas</div></div>
+        <div class="stat"><div class="n">51%</div><div class="l">de secundarios faltó 15+ días al año (nacional, 2024)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <span class="eyebrow">Qué busca resolver</span>
+      <h2>Sistema Presente</h2>
+      <ul class="lead">
+        <li>Reemplazar la lógica de <strong>"contar faltas y sancionar"</strong> por una de <strong>detectar la causa real y responder rápido</strong>.</li>
+        <li>Cerrar las brechas de proceso que ya señaló la Auditoría General de la Ciudad: derivaciones manuales, sin plazos, sin trazabilidad.</li>
+        <li>No inventar infraestructura nueva: reutilizar AprendeBA, Promotores de Educación y Ciudadanía Porteña.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <span class="eyebrow">Qué resultados buscamos corregir</span>
+      <h2>Las métricas que hoy nadie mide</h2>
+      <div class="metric-row">
+        <div class="metric"><div class="n">↓ 19,6%</div><div class="l">tasa de ausentismo general</div></div>
+        <div class="metric"><div class="n">48h</div><div class="l">tiempo máximo a primer contacto con la familia</div></div>
+        <div class="metric"><div class="n">0 → %</div><div class="l">casos con causa real registrada (hoy no se mide)</div></div>
+        <div class="metric"><div class="n">↓</div><div class="l">tasa de recaída post-reinserción</div></div>
+      </div>
+      <p class="lead" style="margin-top:20px;">Son las mismas métricas que la OCDE señala como el punto ciego de la mayoría de los países: <em>se sanciona, pero no se evalúa si funciona</em>.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <span class="eyebrow">La propuesta</span>
+      <h2>5 etapas, un solo sistema</h2>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot">0</div><div class="tl-body"><h4>Línea de base</h4><div class="meta">Inicio del ciclo · Escuela</div></div></div>
+        <div class="tl-item"><div class="tl-dot">1</div><div class="tl-body"><h4>Prevención</h4><div class="meta">Continua · Escuela + familia + comedor</div></div></div>
+        <div class="tl-item"><div class="tl-dot">2</div><div class="tl-body"><h4>Detección temprana</h4><div class="meta">1ª falta sin aviso / patrón · Preceptor + sistema</div></div></div>
+        <div class="tl-item"><div class="tl-dot">3</div><div class="tl-body"><h4>Intervención</h4><div class="meta">Riesgo medio/alto · Promotores / mentores / salud</div></div></div>
+        <div class="tl-item"><div class="tl-dot">4</div><div class="tl-body"><h4>Reinserción</h4><div class="meta">Vuelta tras ausencia · Escuela + familia</div></div></div>
+      </div>
+      <p class="lead" style="margin-top:20px;">Detalle completo, módulo por módulo, en <a href="#proyecto">Proyecto</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <span class="eyebrow">Equipo</span>
+      <h2>Quiénes presentan</h2>
+      <div class="team-grid">
+        <div class="team-slot">Nombre<br>Rol</div>
+        <div class="team-slot">Nombre<br>Rol</div>
+        <div class="team-slot">Nombre<br>Rol</div>
+        <div class="team-slot">Nombre<br>Rol</div>
+      </div>
+      <p class="sources" style="margin-top:14px;">Completar antes de presentar.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PROYECTO ===================== -->
+  <section id="proyecto" class="alt">
+    <div class="container">
+      <span class="eyebrow">La plataforma</span>
+      <h2>Sistema Presente — la herramienta</h2>
+      <p class="lead">No es solo una idea: es la plataforma que escuelas, preceptores, orientadores y Promotores de Educación usarían para correr las 5 etapas todos los días.</p>
+
+      <div class="card">
+        <span class="status-badge">En construcción</span>
+        <h3 style="margin-top:10px;">Probar la plataforma</h3>
+        <p>El acceso de demo se agrega acá en cuanto esté desplegada.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#" onclick="return false;" aria-disabled="true">Entrar a la demo (próximamente)</a>
+          <a class="btn btn-ghost" href="https://claude.ai/artifact/EaffLN1zVtbrXECw3xtgkU" target="_blank" rel="noopener">Ver la propuesta completa</a>
+        </div>
+      </div>
+
+      <h3 style="margin-top:36px;">Cómo funciona por debajo, módulo por módulo</h3>
+
+      <div class="card">
+        <span class="pill">Etapa 0</span>
+        <h4>Alumnos y fichas de riesgo</h4>
+        <p>Cada alumno tiene una ficha con factores de riesgo (salud, cuidado familiar, transporte, antecedentes, situación socioeconómica) y una clasificación bajo/medio/alto. Para que completarla no sea carga extra, el preceptor puede dictarla por voz (se transcribe sola) o subir una foto de lo que ya anotó en papel, en vez de tipear todo de cero.</p>
+      </div>
+
+      <div class="card">
+        <span class="pill">Etapa 1</span>
+        <h4>Alertas y prevención</h4>
+        <p>Cada mes, el sistema le manda a la familia un resumen de asistencia acumulada por el canal que ya usa la escuela (WhatsApp), para corregir el sesgo de subestimar cuánto faltó. La familia confirma que lo recibió, y eso queda registrado. El comedor/merienda en escuelas de alto riesgo aparece como sugerencia vinculada a disponibilidad presupuestaria, no como paso garantizado.</p>
+      </div>
+
+      <div class="card">
+        <span class="pill">Etapa 2</span>
+        <h4>Casos y detección</h4>
+        <p>El sistema abre un caso solo con dos disparadores: una falta sin aviso previo, o un patrón de 3 faltas en 30 días. El preceptor tiene 48 horas para contactar a la familia y registrar la <strong>causa real</strong> (salud, cuidado familiar, económica, desconexión, violencia, transporte, otra) en vez de solo "justificada/no justificada". El sistema cruza esa causa con asistencia, notas y conducta, y asigna un nivel de riesgo.</p>
+      </div>
+
+      <div class="card">
+        <span class="pill">Etapa 3</span>
+        <h4>Derivación e intervención</h4>
+        <p>Según la causa, el caso se deriva solo a Promotores de Educación, a la red de mentores, a orientación/salud o al protocolo de convivencia — con un plazo de respuesta obligatorio para cada uno (de 48 horas a 10 días hábiles). Un dashboard muestra cuántos casos tiene cada responsable, para priorizar. Si en 4 semanas no hay mejora, el caso escala a dirección y supervisión distrital.</p>
+      </div>
+
+      <div class="card">
+        <span class="pill">Etapa 4</span>
+        <h4>Reinserción</h4>
+        <p>Al volver de una ausencia prolongada, la reunión con la familia queda registrada en el sistema (no solo verbal). El profesor puede cargar la planificación de contenidos que ya usa normalmente, y el sistema la convierte en un plan de nivelación con seguimiento semanal durante 4 a 6 semanas.</p>
+      </div>
+
+      <div class="card">
+        <span class="pill">Todas las etapas</span>
+        <h4>Métricas</h4>
+        <p>Un panel por escuela y por distrito con los seis indicadores de la propuesta: % de casos con causa registrada, tiempo a primer contacto, tiempo a primera respuesta por causa, tasa de resolución a 4 semanas, tasa de recaída post-reinserción y tasa de ausentismo general.</p>
+      </div>
+
+      <p class="lead" style="margin-top:28px;">Estética planeada: la identidad visual del Gobierno de la Ciudad de Buenos Aires (paleta institucional, tipografía oficial), para que se sienta como una herramienta que la Ciudad ya podría adoptar.</p>
+    </div>
+  </section>
+
+  <!-- ===================== INVESTIGACIÓN ===================== -->
+  <section id="investigacion">
+    <div class="container">
+      <span class="eyebrow">Qué investigamos antes de proponer</span>
+      <h2>Investigación</h2>
+      <p class="lead">Normativa vigente en CABA, diagnóstico con datos, qué hacen las escuelas hoy, benchmark internacional, las ideas que evaluamos y cómo llegamos a la propuesta final.</p>
+
+      <details open>
+        <summary>Marco normativo y programas de CABA</summary>
+        <div class="inner">
+          <p>Bajo el plan <strong>"Buenos Aires Aprende"</strong>: el tope de inasistencias en secundaria bajó de 25 a 20 por año (máx. 5 injustificadas por bimestre), alcanzando a ~200.000 alumnos. El motivo declarado: 19,6% de ausentismo en 2025, con 9 de cada 10 faltas sin justificar.</p>
+          <p>El <strong>protocolo "Estar presente"</strong> ordena la respuesta por cantidad de faltas (1ª etapa: preceptor contacta a la familia). <strong>AprendeBA</strong> tiene un tablero de presentismo para directivos. <strong>Promotores de Educación</strong> hace visitas domiciliarias en ausentismo prolongado, pero solo se activa si la escuela lo pide — una auditoría de la AGCBA (2025) encontró que su normativa está desactualizada. <strong>Ciudadanía Porteña</strong> condiciona la ayuda social a mantener la escolaridad.</p>
+          <p><strong>Vacíos:</strong> casi toda la normativa es de secundaria (poco sobre primaria), y no hay un protocolo normado de reinserción tras ausencia prolongada.</p>
+          <p class="sources">Fuentes: <a href="https://buenosaires.gob.ar/gcaba_historico/nueva-normativa-de-presentismo-en-el-nivel-secundario" target="_blank" rel="noopener">Nueva normativa de presentismo</a> · <a href="https://agcba.gov.ar/docs/inf-20250505_2427---PROMOTORES-DE-EDUCACION-(GOEA)..pdf" target="_blank" rel="noopener">Auditoría AGCBA — Promotores de Educación</a> · <a href="https://static.buenosaires.gob.ar/sites/default/files/2026-03/Protocolo%20faltas_Estar%20presente.pdf" target="_blank" rel="noopener">Protocolo "Estar presente"</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Diagnóstico y datos</summary>
+        <div class="inner">
+          <p>CABA secundaria: 19,6% de ausentismo (2025). Nacional (Aprender 2024): 51% de los secundarios faltó 15+ días (+7 puntos vs. 2022). Causas autorreportadas: salud (62%), falta de ganas de ir (39%), dificultades de acceso (34%), llegadas tarde (32%), ausentismo docente (37%).</p>
+          <p><strong>Advertencia:</strong> Argentina no tiene un sistema nacional unificado de medición, y las causas son en gran parte autorreportadas — hay que tomarlas con cautela.</p>
+          <p class="sources">Fuente: <a href="https://www.lanacion.com.ar/sociedad/el-26-de-los-estudiantes-secundarios-tiene-al-menos-20-faltas-el-inusual-motivo-que-aducen-para-nid24072024/" target="_blank" rel="noopener">La Nación</a> · <a href="https://buenosaires.gob.ar/calidadyequidadeducativa/estadistica/anuario" target="_blank" rel="noopener">Anuario estadístico UEICEE</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Qué hacen las escuelas hoy</summary>
+        <div class="inner">
+          <p>Reglamento histórico: a las 7 inasistencias injustificadas, preceptor y tutor analizan la situación. Existe la figura de tutor formal en 1º y 2º año de secundarias estatales. La derivación a Promotores de Educación depende de que la escuela la pida — no es automática. No se encontró protocolo equivalente para primaria.</p>
+          <p><strong>Pendiente de validar con una maestra en actividad:</strong> cómo es el protocolo real día a día, qué pasa en primaria, si AprendeBA se usa en la práctica, qué causas reales ven, si Promotores llega a tiempo, qué intervenciones informales sí funcionan, y qué tan viable es completar fichas de riesgo o cargar planificaciones sin que sea carga extra.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Benchmark internacional</summary>
+        <div class="inner">
+          <p>Fuente clave: OCDE, <em>"Every Day Counts"</em> (2026, 45 sistemas educativos).</p>
+          <div class="tablewrap">
+            <table>
+              <tr><th>País</th><th>Métrica</th><th>Resultado</th></tr>
+              <tr><td>Corea del Sur</td><td>Ausentismo largo plazo (PISA 2022)</td><td>2,0% (el más bajo OCDE)</td></tr>
+              <tr><td>Finlandia</td><td>idem</td><td>3,4%</td></tr>
+              <tr><td>Portugal</td><td>idem</td><td>3,7%</td></tr>
+              <tr><td>Filipinas</td><td>idem</td><td>8% (el más alto)</td></tr>
+              <tr><td>Reino Unido</td><td>Ausencia no autorizada</td><td>Multas subieron, ausencia no bajó claramente</td></tr>
+              <tr><td>México (PROGRESA)</td><td>Transferencia condicionada</td><td>Matrícula +14 p.p. en varones de 14 años</td></tr>
+            </table>
+          </div>
+          <p>Mensaje clave de la OCDE: <strong>actuar temprano</strong> y dar <strong>apoyo psicosocial focalizado</strong> funcionan; la <strong>sanción aislada</strong> tiene impacto débil; y la mayoría de los países no evalúa bien sus propias políticas.</p>
+          <p class="sources">Fuente: <a href="https://www.oecd.org/en/publications/every-day-counts_7c6f6c3e-en.html" target="_blank" rel="noopener">OECD — Every Day Counts</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Ideas evaluadas y conclusión</summary>
+        <div class="inner">
+          <p>Se armó un framework de 3 ejes: <strong>momento de intervención</strong> (prevención / detección / intervención / reinserción), <strong>tipo de solución</strong> (tecnológica / política / comunitaria) y <strong>evidencia</strong> (fuerte vs. sentido común).</p>
+          <p>Se evaluaron ideas sueltas: alerta temprana con protocolo obligatorio, mapa de causas reales, derivación automática a Promotores, desayuno como gancho de asistencia, dashboard de riesgo, red de mentores pares, plan de reinserción estructurado.</p>
+          <p><strong>Conclusión:</strong> en vez de elegir una sola idea, se consolidaron todas en un único sistema de 5 etapas — <strong>Sistema Presente</strong> — detallado en <a href="#proyecto">Proyecto</a>, porque juntas cubren todo el recorrido del alumno y se refuerzan entre sí.</p>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">Hackathon 20X · Educación — ausentismo escolar · Sistema Presente</div>
+</footer>
+
+<script>
+  // scroll-spy: resalta el link de nav de la sección visible
+  var links = Array.prototype.slice.call(document.querySelectorAll('#navtabs a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(s){ if(s.offsetTop <= y) current = s; });
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + current.id); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+</body>
+</html>
