@@ -249,7 +249,7 @@ footer{border-top:1px solid var(--border); padding:28px 0; color:var(--text-mute
    mini-demo del producto (formulario del alumno → pantalla de clasificación → asignación de
    responsables), con una transición de fundido+deslizamiento entre cada una. Pensado para contar
    la etapa sin necesidad de leer. Cierra con un callout fijo "Qué produce". */
-.story-stage{position:relative; min-height:208px; overflow:hidden;}
+.story-stage{position:relative; min-height:300px; overflow:hidden;}
 .story-scene{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; opacity:0;}
 .story-scene .scene-label{display:block; font-weight:800; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--navy-2); margin-bottom:14px;}
 .story-scene.scene-1{animation:scene-1 13.5s ease-in-out infinite;}
@@ -273,19 +273,18 @@ footer{border-top:1px solid var(--border); padding:28px 0; color:var(--text-mute
   100%{opacity:0; transform:translateX(-16px);}
 }
 
-/* escena 2: resultado de clasificación, estilo fila de "caso" con badge de riesgo */
-.classify-result{display:flex; align-items:center; gap:14px;}
-.classify-avatar{width:46px; height:46px; border-radius:50%; background:var(--navy-2); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; flex:0 0 auto;}
-.classify-info{display:flex; flex-direction:column; gap:3px; flex:1 1 auto;}
-.classify-info strong{font-size:.92rem;}
-.classify-info span{font-size:.78rem; color:var(--text-muted);}
+/* escenas 1 y 2: ilustración SVG única centrada, sin chrome de UI (ni cards ni badges) */
+.scene-illustration{width:100%; max-width:210px; margin:0 auto; color:var(--navy-2);}
+.scene-illustration svg{width:100%; height:auto; display:block;}
 
-/* escena 3: cadena alumno → representante → equipo zonal, con conector animado */
-.org-chain{display:flex; flex-direction:column; align-items:center; gap:0;}
-.org-node{background:var(--surface-soft); border:1px solid var(--border); border-radius:9999px; padding:9px 20px; font-size:.82rem; font-weight:700; color:var(--navy); white-space:nowrap;}
-.org-node.highlight{background:var(--navy-2); color:#fff; border-color:var(--navy-2);}
-.org-line{position:relative; width:2px; height:22px; background:var(--border); flex:0 0 auto;}
-.org-line::after{content:""; position:absolute; top:0; left:50%; width:7px; height:7px; border-radius:50%; background:var(--yellow); transform:translateX(-50%); animation:dot-pulse-y 1.8s ease-in-out infinite;}
+/* escena 3: cadena alumno → representante → equipo zonal, como pictogramas unidos por una línea
+   animada (sin chips ni fondos de card) */
+.icon-chain{display:flex; flex-direction:column; align-items:center; gap:0;}
+.icon-chain-node{display:flex; flex-direction:column; align-items:center; gap:7px;}
+.icon-chain-node svg{width:38px; height:38px; color:var(--navy-2);}
+.icon-chain-node .caption{font-size:.78rem; font-weight:700; color:var(--navy); text-align:center;}
+.icon-chain-line{position:relative; width:2px; height:26px; background:var(--border); flex:0 0 auto;}
+.icon-chain-line::after{content:""; position:absolute; top:0; left:50%; width:7px; height:7px; border-radius:50%; background:var(--yellow); transform:translateX(-50%); animation:dot-pulse-y 1.8s ease-in-out infinite;}
 @keyframes dot-pulse-y{0%{top:0%; opacity:0;}12%{opacity:1;}88%{opacity:1;}100%{top:100%; opacity:0;}}
 
 /* indicador de progreso de las 3 escenas, sincronizado con las mismas animaciones */
