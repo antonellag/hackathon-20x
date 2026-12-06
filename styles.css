@@ -281,10 +281,10 @@ footer{border-top:1px solid var(--border); padding:28px 0; color:var(--text-mute
 /* escena 3: cadena alumno → representante → equipo zonal, como pictogramas unidos por una línea
    animada (sin chips ni fondos de card) */
 .icon-chain{display:flex; flex-direction:column; align-items:center; gap:0;}
-.icon-chain-node{display:flex; flex-direction:column; align-items:center; gap:7px;}
-.icon-chain-node svg{width:38px; height:38px; color:var(--navy-2);}
+.icon-chain-node{display:flex; flex-direction:column; align-items:center; gap:8px;}
+.icon-chain-node svg{width:64px; height:auto; color:var(--navy-2); flex:0 0 auto;}
 .icon-chain-node .caption{font-size:.78rem; font-weight:700; color:var(--navy); text-align:center;}
-.icon-chain-line{position:relative; width:2px; height:26px; background:var(--border); flex:0 0 auto;}
+.icon-chain-line{position:relative; width:2px; height:22px; background:var(--border); flex:0 0 auto;}
 .icon-chain-line::after{content:""; position:absolute; top:0; left:50%; width:7px; height:7px; border-radius:50%; background:var(--yellow); transform:translateX(-50%); animation:dot-pulse-y 1.8s ease-in-out infinite;}
 @keyframes dot-pulse-y{0%{top:0%; opacity:0;}12%{opacity:1;}88%{opacity:1;}100%{top:100%; opacity:0;}}
 
