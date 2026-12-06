@@ -16,6 +16,8 @@ export function Login() {
 
   return (
     <div className="login-wrap">
+      <div className="login-bg" style={{ backgroundImage: "url('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Colegio_Nacional_Buenos_Aires.jpg/1920px-Colegio_Nacional_Buenos_Aires.jpg')" }} />
+      <div className="login-bg-overlay" />
       <form className="login-card" onSubmit={handleSubmit}>
         <div className="logo">
           <img src="/logo-ba-mark.webp" alt="Buenos Aires" />

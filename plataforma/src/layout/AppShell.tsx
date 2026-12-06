@@ -35,7 +35,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           <NavLink to="/escuelas" className={({ isActive }) => `icon-btn${isActive ? ' active' : ''}`} title="Escuelas">
             <IconSchool />
           </NavLink>
-          <div className="rail-spacer" />
           <button className="icon-btn" title="Cerrar sesión" onClick={doLogout}>
             <IconLogout />
           </button>
