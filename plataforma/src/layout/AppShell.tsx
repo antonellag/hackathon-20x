@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { IconHome, IconLogout, IconSchool, IconSearch } from '../components/icons';
+import { IconAlert, IconHome, IconSchool, IconSearch } from '../components/icons';
+import { ProfileMenu } from '../components/ProfileMenu';
 
 const TODAY = new Date().toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -36,9 +37,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <NavLink to="/escuelas" className={({ isActive }) => `icon-btn${isActive ? ' active' : ''}`} title="Escuelas">
               <IconSchool />
             </NavLink>
-            <button className="icon-btn" title="Cerrar sesión" onClick={doLogout}>
-              <IconLogout />
-            </button>
+            <NavLink to="/mis-casos" className={({ isActive }) => `icon-btn${isActive ? ' active' : ''}`} title="Mis casos">
+              <IconAlert />
+            </NavLink>
           </nav>
         </div>
 
@@ -48,12 +49,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <div className="mobile-logo">
                 <img src="/logo-ba-mark.webp" alt="Buenos Aires" />
               </div>
-              <div className="mobile-profile">
-                <div className="avatar">{initials}</div>
-                <button className="mobile-logout" title="Cerrar sesión" onClick={doLogout}>
-                  <IconLogout />
-                </button>
-              </div>
+              <ProfileMenu nombre={user?.nombre ?? ''} cargo={user?.cargo ?? ''} initials={initials} onLogout={doLogout} compact />
             </div>
             <nav className="mobile-nav">
               <NavLink to="/" end className={({ isActive }) => `icon-btn${isActive ? ' active' : ''}`} title="Inicio">
@@ -61,6 +57,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               </NavLink>
               <NavLink to="/escuelas" className={({ isActive }) => `icon-btn${isActive ? ' active' : ''}`} title="Escuelas">
                 <IconSchool />
+              </NavLink>
+              <NavLink to="/mis-casos" className={({ isActive }) => `icon-btn${isActive ? ' active' : ''}`} title="Mis casos">
+                <IconAlert />
               </NavLink>
             </nav>
           </div>
@@ -73,13 +72,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <IconSearch />
               <span>Buscar escuela o alumno…</span>
             </div>
-            <div className="profile-chip">
-              <div className="who">
-                <strong>{user?.nombre}</strong>
-                <span>{user?.cargo}</span>
-              </div>
-              <div className="avatar">{initials}</div>
-            </div>
+            <ProfileMenu nombre={user?.nombre ?? ''} cargo={user?.cargo ?? ''} initials={initials} onLogout={doLogout} />
           </header>
           {children}
         </div>

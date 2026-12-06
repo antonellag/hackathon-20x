@@ -19,13 +19,21 @@
 .search-pill{flex:1; max-width:380px; display:flex; align-items:center; gap:10px; background:var(--surface); border-radius:9999px; padding:11px 18px; color:var(--ink-faint); font-size:.86rem; box-shadow:0 1px 0 rgba(21,19,25,.03);}
 .search-pill svg{width:16px; height:16px; flex:0 0 auto;}
 
-.profile-chip{display:flex; align-items:center; gap:12px; background:var(--surface); border-radius:9999px; padding:8px 20px 8px 10px; box-shadow:0 1px 0 rgba(21,19,25,.03); flex:0 0 auto;}
+.profile-menu-wrap{position:relative; flex:0 0 auto;}
+
+.profile-chip{display:flex; align-items:center; gap:12px; background:var(--surface); border-radius:9999px; padding:8px 20px 8px 10px; box-shadow:0 1px 0 rgba(21,19,25,.03); border:none; font:inherit; cursor:pointer; text-align:left;}
 .profile-chip .avatar{width:36px; height:36px; border-radius:50%; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.78rem; flex:0 0 auto;}
 .profile-chip .who{display:flex; flex-direction:column; white-space:nowrap;}
 .profile-chip .who strong{display:block; font-size:.84rem; line-height:1.15;}
 .profile-chip .who span{font-size:.72rem; color:var(--ink-soft);}
-.logout-link{background:none; border:none; cursor:pointer; color:var(--ink-soft); font-size:.78rem; font-weight:700; display:flex; align-items:center; gap:6px; padding:6px 10px;}
-.logout-link:hover{color:var(--ink);}
+
+.profile-menu-panel{position:absolute; top:calc(100% + 8px); right:0; background:var(--surface); border-radius:16px; box-shadow:0 12px 28px -8px rgba(21,19,25,.18); padding:8px; min-width:200px; z-index:20; display:flex; flex-direction:column; gap:2px;}
+.profile-menu-item{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; border:none; background:transparent; font:inherit; font-size:.86rem; font-weight:600; color:var(--ink); cursor:pointer; text-align:left; width:100%;}
+.profile-menu-item:hover{background:var(--surface-soft);}
+.profile-menu-item svg{width:17px; height:17px; flex:0 0 auto; color:var(--ink-soft);}
+.profile-menu-item.danger{color:var(--red-ink);}
+.profile-menu-item.danger svg{color:var(--red-ink);}
+.profile-menu-divider{height:1px; background:var(--border); margin:4px 2px;}
 
 .page-title-row{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap;}
 .page-title-row h1{font-size:1.6rem; margin:0;}
@@ -139,14 +147,11 @@
   .mobile-logo{height:32px; display:flex; align-items:center; flex:0 0 auto;}
   .mobile-logo img{height:100%; width:auto; object-fit:contain;}
 
-  .mobile-profile{display:flex; align-items:center; gap:8px; background:var(--surface); border-radius:9999px; padding:6px 6px 6px 8px; box-shadow:0 1px 0 rgba(21,19,25,.03); flex:0 0 auto;}
+  .mobile-profile{display:flex; align-items:center; border:none; background:var(--surface); border-radius:50%; padding:0; cursor:pointer; box-shadow:0 1px 0 rgba(21,19,25,.03); flex:0 0 auto;}
   .mobile-profile .avatar{width:36px; height:36px; border-radius:50%; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.78rem; flex:0 0 auto;}
-  .mobile-logout{width:32px; height:32px; border-radius:50%; border:none; background:var(--surface-soft); color:var(--ink-soft); display:flex; align-items:center; justify-content:center; cursor:pointer; flex:0 0 auto; padding:0;}
-  .mobile-logout svg{width:16px; height:16px;}
-  .mobile-logout:hover{color:var(--ink);}
 
   .mobile-nav{display:flex; gap:10px;}
 
-  .shell-topbar .profile-chip{display:none;}
+  .shell-topbar .profile-menu-wrap{display:none;}
   .search-pill{max-width:none;}
 }

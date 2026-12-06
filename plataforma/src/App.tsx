@@ -6,6 +6,7 @@ import { Home } from './pages/Home';
 import { Escuelas } from './pages/Escuelas';
 import { EscuelaDetalle } from './pages/EscuelaDetalle';
 import { AlumnoDetalle } from './pages/AlumnoDetalle';
+import { MisCasos } from './pages/MisCasos';
 import type { ReactNode } from 'react';
 
 function Protected({ children }: { children: ReactNode }) {
@@ -19,6 +20,7 @@ function AppRoutes() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/" element={<Protected><Home /></Protected>} />
+      <Route path="/mis-casos" element={<Protected><MisCasos /></Protected>} />
       <Route path="/escuelas" element={<Protected><Escuelas /></Protected>} />
       <Route path="/escuelas/:schoolId" element={<Protected><EscuelaDetalle /></Protected>} />
       <Route path="/escuelas/:schoolId/alumnos/:studentId" element={<Protected><AlumnoDetalle /></Protected>} />
