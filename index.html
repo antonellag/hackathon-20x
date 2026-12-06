@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<noscript><style>.reveal{opacity:1 !important; transform:none !important;}</style></noscript>
 </head>
 <body>
 
@@ -27,24 +28,27 @@
 
   <section class="hero">
     <div class="container">
-      <span class="eyebrow">Hackathon 20X — Educación</span>
-      <h1>El ausentismo escolar en CABA ya no es un problema menor.</h1>
-      <p class="lead">La respuesta oficial hasta ahora fue endurecer la sanción. La evidencia internacional dice que eso solo no alcanza.</p>
-      <div class="stat-row">
-        <div class="stat"><div class="n">19,6%</div><div class="l">tasa de ausentismo en secundaria, 2025</div></div>
-        <div class="stat"><div class="n">9/10</div><div class="l">faltas que no están justificadas</div></div>
-        <div class="stat"><div class="n">51%</div><div class="l">de secundarios faltó 15+ días al año (nacional, 2024)</div></div>
+      <span class="tag-pill">Hackathon 20X — Educación</span>
+      <div class="hero-orbit">
+        <div class="orbit-center">
+          <h1 class="reveal">El ausentismo escolar en CABA ya no es un problema menor.</h1>
+          <hr class="hr reveal">
+          <p class="lead reveal" style="margin-top:22px;">La respuesta oficial hasta ahora fue endurecer la sanción. La evidencia internacional dice que eso solo no alcanza.</p>
+        </div>
+        <div class="orbit-stat reveal"><div class="n" style="font-weight:800; font-size:2rem;">19,6%</div><div class="l" style="color:var(--text-muted); font-size:.85rem;">tasa de ausentismo en secundaria, 2025</div></div>
+        <div class="orbit-stat reveal"><div class="n" style="font-weight:800; font-size:2rem;">9/10</div><div class="l" style="color:var(--text-muted); font-size:.85rem;">faltas que no están justificadas</div></div>
+        <div class="orbit-stat reveal"><div class="n" style="font-weight:800; font-size:2rem;">51%</div><div class="l" style="color:var(--text-muted); font-size:.85rem;">de secundarios faltó 15+ días al año (nacional, 2024)</div></div>
       </div>
     </div>
   </section>
 
   <section class="alt">
     <div class="container">
-      <span class="eyebrow">Qué busca resolver</span>
-      <h2>Sistema Presente</h2>
-      <ul class="lead">
-        <li>Reemplazar la lógica de <strong>"contar faltas y sancionar"</strong> por una de <strong>detectar la causa real y responder rápido</strong>.</li>
-        <li>Cerrar las brechas de proceso que ya señaló la Auditoría General de la Ciudad: derivaciones manuales, sin plazos, sin trazabilidad.</li>
+      <span class="tag-pill reveal">Qué busca resolver</span>
+      <p class="quote reveal">Reemplazar la lógica de “contar faltas y sancionar” por una de <strong>detectar la causa real y responder rápido</strong>.</p>
+      <p class="quote-attrib reveal">Auditoría General de la Ciudad de Buenos Aires, 2025</p>
+      <ul class="lead reveal" style="margin:40px auto 0; max-width:720px;">
+        <li>Cerrar las brechas de proceso que ya señaló la Auditoría: derivaciones manuales, sin plazos, sin trazabilidad.</li>
         <li>No inventar infraestructura nueva: reutilizar AprendeBA, Promotores de Educación y Ciudadanía Porteña.</li>
       </ul>
     </div>
@@ -52,42 +56,42 @@
 
   <section>
     <div class="container">
-      <span class="eyebrow">Qué resultados buscamos corregir</span>
-      <h2>Las métricas que hoy nadie mide</h2>
+      <span class="tag-pill reveal">Qué resultados buscamos corregir</span>
+      <h2 class="reveal">Las métricas que hoy nadie mide</h2>
       <div class="metric-row">
-        <div class="metric"><div class="n">↓ 19,6%</div><div class="l">tasa de ausentismo general</div></div>
-        <div class="metric"><div class="n">48h</div><div class="l">tiempo máximo a primer contacto con la familia</div></div>
-        <div class="metric"><div class="n">0 → %</div><div class="l">casos con causa real registrada (hoy no se mide)</div></div>
-        <div class="metric"><div class="n">↓</div><div class="l">tasa de recaída post-reinserción</div></div>
+        <div class="metric reveal"><div class="n">↓ 19,6%</div><div class="l">tasa de ausentismo general</div></div>
+        <div class="metric reveal"><div class="n">48h</div><div class="l">tiempo máximo a primer contacto con la familia</div></div>
+        <div class="metric reveal"><div class="n">0 → %</div><div class="l">casos con causa real registrada (hoy no se mide)</div></div>
+        <div class="metric reveal"><div class="n">↓</div><div class="l">tasa de recaída post-reinserción</div></div>
       </div>
-      <p class="lead" style="margin-top:20px;">Son las mismas métricas que la OCDE señala como el punto ciego de la mayoría de los países: <em>se sanciona, pero no se evalúa si funciona</em>.</p>
+      <p class="lead reveal" style="margin-top:20px;">Son las mismas métricas que la OCDE señala como el punto ciego de la mayoría de los países: <em>se sanciona, pero no se evalúa si funciona</em>.</p>
     </div>
   </section>
 
   <section class="alt">
     <div class="container">
-      <span class="eyebrow">La propuesta</span>
-      <h2>5 etapas, un solo sistema</h2>
-      <div class="timeline">
-        <div class="tl-item"><div class="tl-dot">0</div><div class="tl-body"><h4>Línea de base</h4><div class="meta">Inicio del ciclo · Escuela</div></div></div>
-        <div class="tl-item"><div class="tl-dot">1</div><div class="tl-body"><h4>Prevención</h4><div class="meta">Continua · Escuela + familia + comedor</div></div></div>
-        <div class="tl-item"><div class="tl-dot">2</div><div class="tl-body"><h4>Detección temprana</h4><div class="meta">1ª falta sin aviso / patrón · Preceptor + sistema</div></div></div>
-        <div class="tl-item"><div class="tl-dot">3</div><div class="tl-body"><h4>Intervención</h4><div class="meta">Riesgo medio/alto · Promotores / mentores / salud</div></div></div>
-        <div class="tl-item"><div class="tl-dot">4</div><div class="tl-body"><h4>Reinserción</h4><div class="meta">Vuelta tras ausencia · Escuela + familia</div></div></div>
+      <span class="tag-pill reveal">La propuesta</span>
+      <h2 class="reveal">5 etapas, un solo sistema</h2>
+      <div class="hstrip">
+        <div class="stage-card reveal"><div class="tl-dot">0</div><h4>Línea de base</h4><div class="meta">Inicio del ciclo · Escuela</div><p>Ficha de riesgo por alumno antes de que haya problema.</p></div>
+        <div class="stage-card reveal"><div class="tl-dot">1</div><h4>Prevención</h4><div class="meta">Continua · Escuela + familia + comedor</div><p>Vínculo sostenido con la familia durante todo el ciclo.</p></div>
+        <div class="stage-card reveal"><div class="tl-dot">2</div><h4>Detección temprana</h4><div class="meta">1ª falta sin aviso / patrón · Preceptor + sistema</div><p>El sistema abre el caso solo; la persona investiga la causa real.</p></div>
+        <div class="stage-card reveal"><div class="tl-dot">3</div><h4>Intervención</h4><div class="meta">Riesgo medio/alto · Promotores / mentores / salud</div><p>Derivación automática con responsable, plazo y escalamiento.</p></div>
+        <div class="stage-card reveal"><div class="tl-dot">4</div><h4>Reinserción</h4><div class="meta">Vuelta tras ausencia · Escuela + familia</div><p>Nivelación y seguimiento semanal, no solo "volvió a clase".</p></div>
       </div>
-      <p class="lead" style="margin-top:20px;">Detalle completo, módulo por módulo, en <a href="proyecto.html">Proyecto</a>.</p>
+      <p class="lead reveal" style="margin-top:8px;">Detalle completo, módulo por módulo, en <a href="proyecto.html">Proyecto</a>.</p>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <span class="eyebrow">Equipo</span>
-      <h2>Quiénes presentan</h2>
+      <span class="tag-pill reveal">Equipo</span>
+      <h2 class="reveal">Quiénes presentan</h2>
       <div class="team-grid">
-        <div class="team-slot">Nombre<br>Rol</div>
-        <div class="team-slot">Nombre<br>Rol</div>
-        <div class="team-slot">Nombre<br>Rol</div>
-        <div class="team-slot">Nombre<br>Rol</div>
+        <div class="team-slot reveal">Nombre<br>Rol</div>
+        <div class="team-slot reveal">Nombre<br>Rol</div>
+        <div class="team-slot reveal">Nombre<br>Rol</div>
+        <div class="team-slot reveal">Nombre<br>Rol</div>
       </div>
       <p class="sources" style="margin-top:14px;">Completar antes de presentar.</p>
     </div>
@@ -99,5 +103,6 @@
   <div class="container">Hackathon 20X · Educación — ausentismo escolar · Sistema Presente</div>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>

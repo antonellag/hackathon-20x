@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<noscript><style>.reveal{opacity:1 !important; transform:none !important;}</style></noscript>
 </head>
 <body>
 
@@ -27,15 +28,16 @@
 
   <section class="hero">
     <div class="container">
-      <span class="eyebrow">La plataforma</span>
-      <h1>Sistema Presente — la herramienta</h1>
-      <p class="lead">No es solo una idea: es la plataforma que escuelas, preceptores, orientadores y Promotores de Educación usarían para correr las 5 etapas todos los días.</p>
+      <span class="tag-pill reveal">La plataforma</span>
+      <h1 class="reveal">Sistema Presente — la herramienta</h1>
+      <hr class="hr reveal">
+      <p class="lead reveal" style="margin-top:22px;">No es solo una idea: es la plataforma que escuelas, preceptores, orientadores y Promotores de Educación usarían para correr las 5 etapas todos los días.</p>
     </div>
   </section>
 
   <section class="alt">
     <div class="container">
-      <div class="card">
+      <div class="card reveal">
         <span class="status-badge">En construcción</span>
         <h3 style="margin-top:10px;">Probar la plataforma</h3>
         <p>El acceso de demo se agrega acá en cuanto esté desplegada.</p>
@@ -45,45 +47,42 @@
         </div>
       </div>
 
-      <h3 style="margin-top:36px;">Cómo funciona por debajo, módulo por módulo</h3>
+      <h3 class="reveal" style="margin-top:36px;">Cómo funciona por debajo, módulo por módulo</h3>
 
-      <div class="card">
-        <span class="pill">Etapa 0</span>
-        <h4>Alumnos y fichas de riesgo</h4>
-        <p>Cada alumno tiene una ficha con factores de riesgo (salud, cuidado familiar, transporte, antecedentes, situación socioeconómica) y una clasificación bajo/medio/alto. Para que completarla no sea carga extra, el preceptor puede dictarla por voz (se transcribe sola) o subir una foto de lo que ya anotó en papel, en vez de tipear todo de cero.</p>
+      <div class="hstrip">
+        <div class="module-card reveal">
+          <span class="pill">Etapa 0</span>
+          <h4>Alumnos y fichas de riesgo</h4>
+          <p>Cada alumno tiene una ficha con factores de riesgo (salud, cuidado familiar, transporte, antecedentes, situación socioeconómica) y una clasificación bajo/medio/alto. Para que completarla no sea carga extra, el preceptor puede dictarla por voz (se transcribe sola) o subir una foto de lo que ya anotó en papel.</p>
+        </div>
+        <div class="module-card reveal">
+          <span class="pill">Etapa 1</span>
+          <h4>Alertas y prevención</h4>
+          <p>Cada mes, el sistema le manda a la familia un resumen de asistencia acumulada por WhatsApp. La familia confirma que lo recibió, y eso queda registrado. El comedor/merienda aparece como sugerencia ligada a presupuesto, no como paso garantizado.</p>
+        </div>
+        <div class="module-card reveal">
+          <span class="pill">Etapa 2</span>
+          <h4>Casos y detección</h4>
+          <p>El sistema abre un caso solo con dos disparadores: una falta sin aviso previo, o un patrón de 3 faltas en 30 días. El preceptor tiene 48 horas para contactar a la familia y registrar la <strong>causa real</strong>, y el sistema asigna un nivel de riesgo.</p>
+        </div>
+        <div class="module-card reveal">
+          <span class="pill">Etapa 3</span>
+          <h4>Derivación e intervención</h4>
+          <p>Según la causa, el caso se deriva solo a Promotores, mentores, orientación/salud o convivencia — con plazo obligatorio para cada uno. Un dashboard muestra la carga por responsable. Sin mejora en 4 semanas, escala a dirección y supervisión distrital.</p>
+        </div>
+        <div class="module-card reveal">
+          <span class="pill">Etapa 4</span>
+          <h4>Reinserción</h4>
+          <p>Al volver de una ausencia prolongada, la reunión con la familia queda registrada en el sistema. El profesor carga la planificación de contenidos que ya usa, y el sistema la convierte en un plan de nivelación con seguimiento semanal.</p>
+        </div>
+        <div class="module-card reveal">
+          <span class="pill">Todas las etapas</span>
+          <h4>Métricas</h4>
+          <p>Un panel por escuela y por distrito con los seis indicadores: % de casos con causa registrada, tiempo a primer contacto, tiempo a primera respuesta por causa, tasa de resolución a 4 semanas, tasa de recaída y tasa de ausentismo general.</p>
+        </div>
       </div>
 
-      <div class="card">
-        <span class="pill">Etapa 1</span>
-        <h4>Alertas y prevención</h4>
-        <p>Cada mes, el sistema le manda a la familia un resumen de asistencia acumulada por el canal que ya usa la escuela (WhatsApp), para corregir el sesgo de subestimar cuánto faltó. La familia confirma que lo recibió, y eso queda registrado. El comedor/merienda en escuelas de alto riesgo aparece como sugerencia vinculada a disponibilidad presupuestaria, no como paso garantizado.</p>
-      </div>
-
-      <div class="card">
-        <span class="pill">Etapa 2</span>
-        <h4>Casos y detección</h4>
-        <p>El sistema abre un caso solo con dos disparadores: una falta sin aviso previo, o un patrón de 3 faltas en 30 días. El preceptor tiene 48 horas para contactar a la familia y registrar la <strong>causa real</strong> (salud, cuidado familiar, económica, desconexión, violencia, transporte, otra) en vez de solo "justificada/no justificada". El sistema cruza esa causa con asistencia, notas y conducta, y asigna un nivel de riesgo.</p>
-      </div>
-
-      <div class="card">
-        <span class="pill">Etapa 3</span>
-        <h4>Derivación e intervención</h4>
-        <p>Según la causa, el caso se deriva solo a Promotores de Educación, a la red de mentores, a orientación/salud o al protocolo de convivencia — con un plazo de respuesta obligatorio para cada uno (de 48 horas a 10 días hábiles). Un dashboard muestra cuántos casos tiene cada responsable, para priorizar. Si en 4 semanas no hay mejora, el caso escala a dirección y supervisión distrital.</p>
-      </div>
-
-      <div class="card">
-        <span class="pill">Etapa 4</span>
-        <h4>Reinserción</h4>
-        <p>Al volver de una ausencia prolongada, la reunión con la familia queda registrada en el sistema (no solo verbal). El profesor puede cargar la planificación de contenidos que ya usa normalmente, y el sistema la convierte en un plan de nivelación con seguimiento semanal durante 4 a 6 semanas.</p>
-      </div>
-
-      <div class="card">
-        <span class="pill">Todas las etapas</span>
-        <h4>Métricas</h4>
-        <p>Un panel por escuela y por distrito con los seis indicadores de la propuesta: % de casos con causa registrada, tiempo a primer contacto, tiempo a primera respuesta por causa, tasa de resolución a 4 semanas, tasa de recaída post-reinserción y tasa de ausentismo general.</p>
-      </div>
-
-      <p class="lead" style="margin-top:28px;">Estética planeada: la identidad visual del Gobierno de la Ciudad de Buenos Aires (paleta institucional, tipografía oficial), para que se sienta como una herramienta que la Ciudad ya podría adoptar.</p>
+      <p class="lead reveal" style="margin-top:28px;">Estética planeada: la identidad visual del Gobierno de la Ciudad de Buenos Aires, para que se sienta como una herramienta que la Ciudad ya podría adoptar.</p>
     </div>
   </section>
 
@@ -93,5 +92,6 @@
   <div class="container">Hackathon 20X · Educación — ausentismo escolar · Sistema Presente</div>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<noscript><style>.reveal{opacity:1 !important; transform:none !important;}</style></noscript>
 </head>
 <body>
 
@@ -27,17 +28,18 @@
 
   <section class="hero">
     <div class="container">
-      <span class="eyebrow">Qué investigamos antes de proponer</span>
-      <h1>Investigación</h1>
-      <p class="lead">Normativa vigente en CABA, diagnóstico con datos, qué hacen las escuelas hoy, benchmark internacional, las ideas que evaluamos y cómo llegamos a la propuesta final.</p>
+      <span class="tag-pill reveal">Qué investigamos antes de proponer</span>
+      <h1 class="reveal">Investigación</h1>
+      <hr class="hr reveal">
+      <p class="lead reveal" style="margin-top:22px;">Normativa vigente en CABA, diagnóstico con datos, qué hacen las escuelas hoy, benchmark internacional, las ideas que evaluamos y cómo llegamos a la propuesta final.</p>
     </div>
   </section>
 
   <section class="alt">
     <div class="container">
 
-      <details open>
-        <summary>Marco normativo y programas de CABA</summary>
+      <details open class="reveal">
+        <summary><span class="tag-pill" style="margin:14px 0 0;">Normativa</span><br>Marco normativo y programas de CABA</summary>
         <div class="inner">
           <p>Bajo el plan <strong>"Buenos Aires Aprende"</strong>: el tope de inasistencias en secundaria bajó de 25 a 20 por año (máx. 5 injustificadas por bimestre), alcanzando a ~200.000 alumnos. El motivo declarado: 19,6% de ausentismo en 2025, con 9 de cada 10 faltas sin justificar.</p>
           <p>El <strong>protocolo "Estar presente"</strong> ordena la respuesta por cantidad de faltas (1ª etapa: preceptor contacta a la familia). <strong>AprendeBA</strong> tiene un tablero de presentismo para directivos. <strong>Promotores de Educación</strong> hace visitas domiciliarias en ausentismo prolongado, pero solo se activa si la escuela lo pide — una auditoría de la AGCBA (2025) encontró que su normativa está desactualizada. <strong>Ciudadanía Porteña</strong> condiciona la ayuda social a mantener la escolaridad.</p>
@@ -46,8 +48,8 @@
         </div>
       </details>
 
-      <details>
-        <summary>Diagnóstico y datos</summary>
+      <details class="reveal">
+        <summary><span class="tag-pill" style="margin:14px 0 0;">Datos</span><br>Diagnóstico y datos</summary>
         <div class="inner">
           <p>CABA secundaria: 19,6% de ausentismo (2025). Nacional (Aprender 2024): 51% de los secundarios faltó 15+ días (+7 puntos vs. 2022). Causas autorreportadas: salud (62%), falta de ganas de ir (39%), dificultades de acceso (34%), llegadas tarde (32%), ausentismo docente (37%).</p>
           <p><strong>Advertencia:</strong> Argentina no tiene un sistema nacional unificado de medición, y las causas son en gran parte autorreportadas — hay que tomarlas con cautela.</p>
@@ -55,16 +57,16 @@
         </div>
       </details>
 
-      <details>
-        <summary>Qué hacen las escuelas hoy</summary>
+      <details class="reveal">
+        <summary><span class="tag-pill" style="margin:14px 0 0;">Terreno</span><br>Qué hacen las escuelas hoy</summary>
         <div class="inner">
           <p>Reglamento histórico: a las 7 inasistencias injustificadas, preceptor y tutor analizan la situación. Existe la figura de tutor formal en 1º y 2º año de secundarias estatales. La derivación a Promotores de Educación depende de que la escuela la pida — no es automática. No se encontró protocolo equivalente para primaria.</p>
           <p><strong>Pendiente de validar con una maestra en actividad:</strong> cómo es el protocolo real día a día, qué pasa en primaria, si AprendeBA se usa en la práctica, qué causas reales ven, si Promotores llega a tiempo, qué intervenciones informales sí funcionan, y qué tan viable es completar fichas de riesgo o cargar planificaciones sin que sea carga extra.</p>
         </div>
       </details>
 
-      <details>
-        <summary>Benchmark internacional</summary>
+      <details class="reveal">
+        <summary><span class="tag-pill" style="margin:14px 0 0;">Benchmark</span><br>Benchmark internacional</summary>
         <div class="inner">
           <p>Fuente clave: OCDE, <em>"Every Day Counts"</em> (2026, 45 sistemas educativos).</p>
           <div class="tablewrap">
@@ -83,8 +85,8 @@
         </div>
       </details>
 
-      <details>
-        <summary>Ideas evaluadas y conclusión</summary>
+      <details class="reveal">
+        <summary><span class="tag-pill" style="margin:14px 0 0;">Conclusión</span><br>Ideas evaluadas y conclusión</summary>
         <div class="inner">
           <p>Se armó un framework de 3 ejes: <strong>momento de intervención</strong> (prevención / detección / intervención / reinserción), <strong>tipo de solución</strong> (tecnológica / política / comunitaria) y <strong>evidencia</strong> (fuerte vs. sentido común).</p>
           <p>Se evaluaron ideas sueltas: alerta temprana con protocolo obligatorio, mapa de causas reales, derivación automática a Promotores, desayuno como gancho de asistencia, dashboard de riesgo, red de mentores pares, plan de reinserción estructurado.</p>
@@ -101,5 +103,6 @@
   <div class="container">Hackathon 20X · Educación — ausentismo escolar · Sistema Presente</div>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>
