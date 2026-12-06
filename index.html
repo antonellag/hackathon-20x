@@ -77,27 +77,71 @@
 
   <section class="alt">
     <div class="container">
-      <span class="tag-pill reveal">Qué busca resolver</span>
-      <p class="quote reveal">Reemplazar la lógica de “contar faltas y sancionar” por una de <strong>detectar la causa real y responder rápido</strong>.</p>
-      <p class="quote-attrib reveal">Auditoría General de la Ciudad de Buenos Aires, 2025</p>
-      <ul class="lead reveal" style="margin:40px auto 0; max-width:720px;">
-        <li>Cerrar las brechas de proceso que ya señaló la Auditoría: derivaciones manuales, sin plazos, sin trazabilidad.</li>
-        <li>No inventar infraestructura nueva: reutilizar AprendeBA, Promotores de Educación y Ciudadanía Porteña.</li>
-      </ul>
+      <div class="feature-block">
+        <div class="feature-text">
+          <span class="tag-pill reveal">Qué busca resolver</span>
+          <h2 class="reveal">De contar faltas a entender por qué faltan</h2>
+          <p class="reveal">Reemplazar la lógica de "contar faltas y sancionar" por una de <strong>detectar la causa real y responder rápido</strong>, cerrando las brechas que ya señaló la Auditoría General de la Ciudad.</p>
+          <ul class="feature-check-list reveal">
+            <li>Causa real registrada en cada caso (salud, económica, violencia, transporte…), no solo "justificada / no justificada"</li>
+            <li>Derivaciones automáticas con responsable y plazo, no a mano y sin seguimiento</li>
+            <li>Sin infraestructura nueva: reutiliza AprendeBA, Promotores de Educación y Ciudadanía Porteña</li>
+          </ul>
+          <p class="quote-attrib reveal" style="text-align:left; margin-top:18px;">Auditoría General de la Ciudad de Buenos Aires, 2025</p>
+        </div>
+        <div class="feature-visual reveal">
+          <div class="mockup">
+            <div class="mockup-inner">
+              <div class="mockup-topbar"><span class="mockup-dots"><span></span><span></span><span></span></span>Casos abiertos</div>
+              <div class="mockup-row"><div class="who">Alumno A.<span class="meta">Patrón: 3 faltas en 30 días</span></div><span class="risk-badge medio">Riesgo medio</span></div>
+              <div class="mockup-row"><div class="who">Alumno B.<span class="meta">Falta sin aviso previo</span></div><span class="risk-badge alto">Riesgo alto</span></div>
+              <div class="mockup-row"><div class="who">Alumno C.<span class="meta">Ficha de riesgo inicial</span></div><span class="risk-badge bajo">Riesgo bajo</span></div>
+            </div>
+            <div class="mockup-callout">
+              <div class="row"><span class="ok">✓</span> Causa real, no solo "falta"</div>
+              <div class="row"><span class="ok">✓</span> Deriva solo, con plazo</div>
+              <div class="row"><span class="ok">✓</span> Nada nuevo que instalar</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <span class="tag-pill reveal">Qué resultados buscamos corregir</span>
-      <h2 class="reveal">Las métricas que hoy nadie mide</h2>
-      <div class="metric-row">
-        <div class="metric reveal"><div class="n">↓ <span class="count" data-target="19.6" data-decimals="1" data-suffix="%">19,6%</span></div><div class="l">tasa de ausentismo general</div></div>
-        <div class="metric reveal"><div class="n"><span class="count" data-target="48" data-decimals="0" data-suffix="h">48h</span></div><div class="l">tiempo máximo a primer contacto con la familia</div></div>
-        <div class="metric reveal"><div class="n">0 → %</div><div class="l">casos con causa real registrada (hoy no se mide)</div></div>
-        <div class="metric reveal"><div class="n">↓</div><div class="l">tasa de recaída post-reinserción</div></div>
+      <div class="feature-block reverse">
+        <div class="feature-text">
+          <span class="tag-pill reveal">Qué resultados buscamos corregir</span>
+          <h2 class="reveal">Las métricas que hoy nadie mide</h2>
+          <p class="reveal">Son las mismas métricas que la OCDE señala como el punto ciego de la mayoría de los países: <em>se sanciona, pero no se evalúa si funciona</em>.</p>
+          <ul class="feature-check-list reveal">
+            <li>Tiempo a primer contacto con la familia: hoy sin meta, acá 48h máximo</li>
+            <li>% de casos con causa real registrada: hoy no se mide, en el sistema queda en cada caso</li>
+            <li>Tasa de recaída post-reinserción: hoy no se hace seguimiento después de "volvió a clase"</li>
+          </ul>
+        </div>
+        <div class="feature-visual reveal">
+          <div class="mockup">
+            <div class="mockup-inner">
+              <div class="mockup-topbar"><span class="mockup-dots"><span></span><span></span><span></span></span>Panel de métricas</div>
+              <div class="mockup-stat-row">
+                <div class="mockup-stat"><div class="n"><span class="count" data-target="19.6" data-decimals="1" data-suffix="%">19,6%</span></div><div class="l">Ausentismo</div></div>
+                <div class="mockup-stat"><div class="n"><span class="count" data-target="48" data-decimals="0" data-suffix="h">48h</span></div><div class="l">A 1er contacto</div></div>
+                <div class="mockup-stat"><div class="n">0→%</div><div class="l">Causa registrada</div></div>
+              </div>
+              <div class="donut-row">
+                <div class="donut" style="background:conic-gradient(var(--navy-2) 0% 68%, var(--surface-soft) 68% 100%);"><div class="val">68%<small>resuelto a 4 sem.</small></div></div>
+                <div class="donut-legend">
+                  <div class="row"><span class="dot" style="background:var(--navy-2);"></span>Resuelto a 4 semanas</div>
+                  <div class="row"><span class="dot" style="background:var(--surface-soft); border:1px solid var(--border);"></span>En seguimiento</div>
+                  <div class="row"><span class="dot" style="background:var(--yellow);"></span>Escalado a dirección</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <p class="lead reveal" style="margin-top:20px;">Son las mismas métricas que la OCDE señala como el punto ciego de la mayoría de los países: <em>se sanciona, pero no se evalúa si funciona</em>.</p>
     </div>
   </section>
 
@@ -113,6 +157,38 @@
         <div class="stage-card reveal"><div class="tl-dot">4</div><h4>Reinserción</h4><div class="meta">Vuelta tras ausencia · Escuela + familia</div><p>Nivelación y seguimiento semanal, no solo "volvió a clase".</p></div>
       </div>
       <p class="lead reveal" style="margin-top:8px;">Detalle completo, módulo por módulo, en <a href="proyecto.html">Proyecto</a>.</p>
+    </div>
+  </section>
+
+  <section class="alt persona-section">
+    <div class="container">
+      <span class="tag-pill reveal">Personas</span>
+      <h2 class="reveal">Pensado para quienes lo usan todos los días</h2>
+      <p class="lead reveal">Nadie nuevo que contratar ni sistema nuevo que aprender de cero: cada rol ve justo lo que necesita para actuar rápido.</p>
+      <div class="persona-grid">
+        <ul class="persona-list reveal">
+          <li class="active">Preceptores</li>
+          <li>Orientadores</li>
+          <li>Promotores de Educación</li>
+          <li>Familias</li>
+        </ul>
+        <div class="feature-visual reveal">
+          <div class="mockup">
+            <div class="mockup-inner">
+              <div class="mockup-topbar"><span class="mockup-dots"><span></span><span></span><span></span></span>Quién hace qué</div>
+              <div class="mockup-row"><div class="who">Preceptor<span class="meta">Contacta a la familia en 48hs</span></div></div>
+              <div class="mockup-row"><div class="who">Orientador<span class="meta">Evalúa riesgo y registra la causa</span></div></div>
+              <div class="mockup-row"><div class="who">Promotor de Educación<span class="meta">Interviene en terreno según SLA</span></div></div>
+              <div class="mockup-row"><div class="who">Familia<span class="meta">Confirma el aviso, queda registrada</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="persona-copy reveal">
+          <h4>Claridad para los preceptores, sin carga extra</h4>
+          <p>El preceptor ve la ficha de riesgo y el caso abierto en un solo lugar, con la causa real y el plazo de derivación — no una planilla más para llenar a mano.</p>
+          <a class="link-row" href="proyecto.html"><span class="arrow">→</span> Ver cómo funciona por módulo</a>
+        </div>
+      </div>
     </div>
   </section>
 
