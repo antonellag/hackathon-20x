@@ -108,8 +108,7 @@
 .heatmap-label{font-weight:700; font-size:.8rem; white-space:nowrap; padding-right:10px; text-align:left;}
 .heatmap-cell{width:64px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.74rem;}
 
-.kpi-row{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:16px;}
-.kpi-row .stat-tile{flex:1; min-width:150px;}
+.kpi-row{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:16px; margin-bottom:16px;}
 
 /* login */
 .login-wrap{position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; overflow:hidden;}

@@ -35,7 +35,7 @@ function TooltipCard({ label, value }: { label: string; value: string }) {
 export function EtapaCountChart({ counts }: { counts: Record<EtapaKey, number> }) {
   const data = ETAPA_ORDER.map((k) => ({ key: k, label: ETAPA_LABELS[k], n: counts[k] }));
   return (
-    <ResponsiveContainer width="100%" height={220}>
+    <ResponsiveContainer width="100%" height={260}>
       <BarChart data={data} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
         <CartesianGrid vertical={false} stroke="#ece9f4" />
         <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#6b6878' }} axisLine={false} tickLine={false} />
@@ -65,7 +65,7 @@ export function SchoolRankChart({ schools }: { schools: School[] }) {
       nivel: s.ausentismo >= 22 ? 'alto' : s.ausentismo >= 17 ? 'medio' : 'bajo',
     }));
   return (
-    <ResponsiveContainer width="100%" height={280}>
+    <ResponsiveContainer width="100%" height={260}>
       <BarChart data={data} layout="vertical" margin={{ top: 4, right: 24, left: 8, bottom: 0 }}>
         <CartesianGrid horizontal={false} stroke="#ece9f4" />
         <XAxis type="number" tick={{ fontSize: 11, fill: '#6b6878' }} axisLine={false} tickLine={false} unit="%" />
@@ -88,7 +88,7 @@ export function SchoolRankChart({ schools }: { schools: School[] }) {
 
 export function AusentismoTrendChart({ data }: { data: WeekPoint[] }) {
   return (
-    <ResponsiveContainer width="100%" height={200}>
+    <ResponsiveContainer width="100%" height={220}>
       <LineChart data={data} margin={{ top: 8, right: 16, left: -20, bottom: 0 }}>
         <CartesianGrid vertical={false} stroke="#ece9f4" />
         <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#6b6878' }} axisLine={false} tickLine={false} />
