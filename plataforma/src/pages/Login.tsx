@@ -18,7 +18,7 @@ export function Login() {
     <div className="login-wrap">
       <form className="login-card" onSubmit={handleSubmit}>
         <div className="logo">
-          <img src="/logo-ba.jpg" alt="GCBA" />
+          <img src="/logo-ba-mark.webp" alt="Buenos Aires" />
         </div>
         <h1>Sistema Presente</h1>
         <p>Panel de seguimiento — Gobierno de la Ciudad de Buenos Aires</p>

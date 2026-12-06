@@ -1,7 +1,7 @@
-/* Lenguaje visual minimalista, inspirado en dashboards tipo "appointment overview": fondo lavanda suave, tarjetas blancas muy redondeadas, rail de íconos, acentos puntuales de amarillo GCBA. */
+/* Lenguaje visual minimalista, inspirado en dashboards tipo "appointment overview": fondo gris claro a pantalla completa, tarjetas blancas muy redondeadas, rail de íconos, acentos puntuales de amarillo GCBA. */
 :root{
-  --page-bg: #e3dff6;
-  --shell-bg: #f6f5fa;
+  --page-bg: #f1f1f3;
+  --shell-bg: #f1f1f3;
   --surface: #ffffff;
   --surface-soft: #f3f2f8;
   --ink: #151319;

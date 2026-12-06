@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="shell-inner">
         <nav className="icon-rail">
           <div className="rail-logo">
-            <img src="/logo-ba.jpg" alt="GCBA" />
+            <img src="/logo-ba-mark.webp" alt="Buenos Aires" />
           </div>
           <NavLink to="/" end className={({ isActive }) => `icon-btn${isActive ? ' active' : ''}`} title="Inicio">
             <IconHome />
