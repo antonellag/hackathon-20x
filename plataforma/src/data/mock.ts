@@ -87,3 +87,40 @@ export function cabaAusentismo() {
   const vals = schools.map((s) => s.ausentismo);
   return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1));
 }
+
+export function totalAlumnosSeguimiento() {
+  return students.length;
+}
+
+export function studentCountByEtapa(): Record<EtapaKey, number> {
+  const base: Record<EtapaKey, number> = { deteccion: 0, alerta: 0, contacto: 0, intervencion: 0, reinsercion: 0 };
+  for (const s of students) base[s.etapaActual] += 1;
+  return base;
+}
+
+export function studentCountByRiesgo() {
+  const base = { bajo: 0, medio: 0, alto: 0 };
+  for (const s of students) base[s.riesgo] += 1;
+  return base;
+}
+
+export interface WeekPoint {
+  label: string;
+  ausentismo: number;
+  deteccion: number;
+  alerta: number;
+  contacto: number;
+  intervencion: number;
+  reinsercion: number;
+}
+
+export const trend: WeekPoint[] = [
+  { label: 'Sem 1', ausentismo: 23.4, deteccion: 61, alerta: 54, contacto: 49, intervencion: 46, reinsercion: 50 },
+  { label: 'Sem 2', ausentismo: 22.9, deteccion: 63, alerta: 56, contacto: 51, intervencion: 48, reinsercion: 52 },
+  { label: 'Sem 3', ausentismo: 22.1, deteccion: 64, alerta: 58, contacto: 53, intervencion: 50, reinsercion: 54 },
+  { label: 'Sem 4', ausentismo: 21.8, deteccion: 66, alerta: 59, contacto: 54, intervencion: 51, reinsercion: 55 },
+  { label: 'Sem 5', ausentismo: 21.3, deteccion: 67, alerta: 60, contacto: 56, intervencion: 52, reinsercion: 56 },
+  { label: 'Sem 6', ausentismo: 20.9, deteccion: 68, alerta: 61, contacto: 57, intervencion: 53, reinsercion: 57 },
+  { label: 'Sem 7', ausentismo: 20.5, deteccion: 69, alerta: 62, contacto: 58, intervencion: 54, reinsercion: 58 },
+  { label: 'Sem 8', ausentismo: 20.2, deteccion: 70, alerta: 63, contacto: 59, intervencion: 55, reinsercion: 59 },
+];
