@@ -269,3 +269,60 @@ footer{border-top:1px solid var(--border); padding:28px 0; color:var(--text-mute
 @media (max-width:760px){
   .projection-row{grid-template-columns:1fr;}
 }
+
+/* === Proyecto: portada con imagen de plataforma + detalle en profundidad por etapa === */
+
+/* cover de Proyecto: texto + CTA a la izquierda, screenshot ilustrado de la plataforma a la derecha */
+.project-cover{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+.project-cover .cta-row{margin-top:28px;}
+@media (max-width:900px){
+  .project-cover{grid-template-columns:1fr; gap:36px;}
+}
+
+/* screenshot ilustrado de la plataforma, con chrome de navegador */
+.platform-shot{border-radius:20px; overflow:hidden; border:1px solid var(--border); box-shadow:0 40px 70px -32px rgba(8,32,47,.4); background:var(--surface);}
+.platform-shot .chrome{display:flex; align-items:center; gap:6px; padding:12px 16px; background:var(--surface-soft); border-bottom:1px solid var(--border);}
+.platform-shot .chrome span{width:10px; height:10px; border-radius:50%; background:var(--border);}
+.platform-shot .chrome .url{margin-left:10px; font-size:.72rem; color:var(--text-muted); background:var(--surface); border:1px solid var(--border); border-radius:9999px; padding:3px 12px;}
+.platform-shot .shot-body{padding:20px; display:grid; grid-template-columns:1.15fr 1fr; gap:14px;}
+.platform-shot .shot-col{display:grid; gap:14px; align-content:start;}
+.platform-shot .mockup{box-shadow:none; padding:0; background:none;}
+.platform-shot .mockup-inner{padding:16px;}
+@media (max-width:640px){
+  .platform-shot .shot-body{grid-template-columns:1fr;}
+}
+
+/* resumen ejecutivo: párrafo de propuesta destacado */
+.exec-summary .card{background:var(--surface-soft); border-color:var(--border);}
+
+/* metadata de cada etapa en el detalle (cuándo corre / disparador / actor) */
+.stage-meta-row{display:flex; flex-wrap:wrap; gap:10px 28px; margin:16px 0 24px; font-size:.86rem; color:var(--text-muted);}
+.stage-meta-row strong{display:block; color:var(--navy); font-weight:700; font-size:.78rem; text-transform:uppercase; letter-spacing:.03em; margin-bottom:2px;}
+
+/* paso a paso numerado */
+.step-list{list-style:none; counter-reset:step; padding:0; margin:22px 0; display:grid; gap:18px; max-width:720px;}
+.step-list li{counter-increment:step; display:flex; gap:16px; align-items:flex-start;}
+.step-list li::before{content:counter(step); flex:0 0 auto; width:28px; height:28px; border-radius:50%; background:var(--navy-2); color:#fff; font-family:'DM Sans'; font-weight:800; font-size:.82rem; display:flex; align-items:center; justify-content:center; margin-top:2px;}
+.step-list li .step-body p{margin:0;}
+.step-list li .step-body .sub{display:block; margin-top:6px; font-size:.87rem; color:var(--text-muted);}
+
+/* callout "cómo lo resuelve la plataforma" dentro de cada etapa */
+.func-callout{background:var(--surface); border:1.5px solid var(--yellow); border-radius:16px; padding:20px 24px; margin-top:12px; display:flex; gap:14px; align-items:flex-start; max-width:720px;}
+.func-callout .ico{flex:0 0 auto; width:32px; height:32px; border-radius:50%; background:var(--yellow); color:var(--yellow-ink); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.85rem;}
+.func-callout h5{margin:0 0 6px; font-family:'DM Sans'; font-weight:800; font-size:.88rem; text-transform:uppercase; letter-spacing:.02em;}
+.func-callout p{margin:0; font-size:.9rem; color:var(--text-muted);}
+
+/* "qué produce" cierre de cada etapa */
+.stage-output{max-width:720px; border-top:1px solid var(--border); margin-top:24px; padding-top:18px; font-size:.92rem;}
+.stage-output strong{color:var(--navy);}
+
+/* gobernanza: reglamento vs. ley, en dos columnas */
+.gov-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:28px;}
+.gov-card{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px 24px;}
+.gov-card h4{margin-bottom:12px; font-size:1.02rem;}
+.gov-card ul{list-style:none; padding:0; margin:0; display:grid; gap:12px;}
+.gov-card li{font-size:.9rem; color:var(--text-muted); padding-left:18px; position:relative;}
+.gov-card li::before{content:""; position:absolute; left:0; top:8px; width:7px; height:7px; border-radius:2px; background:var(--yellow);}
+@media (max-width:860px){
+  .gov-grid{grid-template-columns:1fr;}
+}
