@@ -7,80 +7,89 @@
 <meta name="description" content="Un sistema de 5 etapas contra el ausentismo escolar en CABA, basado en evidencia internacional.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* palette: BA institutional yellow accent on warm neutral surfaces; single-theme (siempre claro), layout: continuous scroll landing, sticky nav with scroll-spy */
+  /* Identidad tomada del sitio real de buenosaires.gob.ar: Archivo en todo el texto, navy #08202F / #1D3343,
+     amarillo #F0BF4C como acento puntual, azul suave #EDF4FF para bloques informativos, botones e inputs
+     totalmente redondeados (pill), tarjetas con radio 16px. Siempre claro (sin modo oscuro). */
   :root{
-    --bg:#faf8f3; --surface:#ffffff; --surface-2:#f1ede3; --text:#1c1a16; --text-muted:#5c574c;
-    --border:#e4ddcb; --accent:#ffc800; --accent-ink:#1c1a16; --accent-soft:#fff3c4;
-    --link:#6b4e00; --warn:#8a5a00;
+    --bg:#ffffff;
+    --surface:#ffffff;
+    --surface-soft:#edf4ff;
+    --navy:#08202f;
+    --navy-2:#1d3343;
+    --text-muted:#51606c;
+    --border:#e2e8ee;
+    --yellow:#f0bf4c;
+    --yellow-ink:#08202f;
     color-scheme: light;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{margin:0; background:var(--bg); color:var(--text); font-family:'Public Sans', system-ui, sans-serif; font-size:16px; line-height:1.6;}
-  h1,h2,h3,h4{font-family:'Manrope', system-ui, sans-serif; text-wrap:balance; margin:0 0 .5em;}
-  a{color:var(--link);}
+  body{margin:0; background:var(--bg); color:var(--navy); font-family:'Archivo', system-ui, sans-serif; font-size:16px; line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Archivo', system-ui, sans-serif; font-weight:700; text-wrap:balance; margin:0 0 .5em; color:var(--navy);}
+  a{color:var(--navy-2);}
   p{margin:0 0 1em; max-width:640px;}
   .container{max-width:1040px; margin:0 auto; padding:0 24px;}
   section{padding:88px 0;}
-  section.alt{background:var(--surface);}
-  .eyebrow{font-family:'Manrope'; font-weight:700; font-size:.78rem; letter-spacing:.07em; text-transform:uppercase; color:var(--warn);}
+  section.alt{background:var(--surface-soft);}
+  .eyebrow{font-family:'Archivo'; font-weight:700; font-size:.78rem; letter-spacing:.07em; text-transform:uppercase; color:var(--navy-2); display:inline-block; margin-bottom:10px;}
 
-  header.topnav{position:sticky; top:0; z-index:30; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--border);}
+  header.topnav{position:sticky; top:0; z-index:30; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--border);}
   .topnav-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:1040px; margin:0 auto; padding:14px 24px; flex-wrap:wrap;}
-  .brand{display:flex; align-items:center; gap:10px; font-family:'Manrope'; font-weight:800; font-size:1.05rem;}
-  .brand .dot{width:12px; height:12px; border-radius:3px; background:var(--accent); display:inline-block;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Archivo'; font-weight:800; font-size:1.05rem; color:var(--navy);}
+  .brand .mark{font-weight:800; font-size:1.3rem; background:linear-gradient(180deg, #f0c84e 0%, #7fc1e8 100%); -webkit-background-clip:text; background-clip:text; color:transparent;}
   nav.tabs{display:flex; gap:4px;}
-  nav.tabs a{font-family:'Manrope'; font-weight:700; font-size:.92rem; color:var(--text-muted); text-decoration:none; padding:8px 14px; border-radius:999px;}
-  nav.tabs a.active, nav.tabs a:hover{background:var(--surface-2); color:var(--text);}
+  nav.tabs a{font-family:'Archivo'; font-weight:700; font-size:.92rem; color:var(--text-muted); text-decoration:none; padding:8px 16px; border-radius:9999px;}
+  nav.tabs a.active, nav.tabs a:hover{background:var(--navy-2); color:#fff;}
 
   /* hero */
   .hero{padding:72px 0 64px;}
   .hero h1{font-size:clamp(2.1rem, 4.5vw, 3.4rem); max-width:800px;}
   .hero .lead{font-size:1.2rem; color:var(--text-muted); max-width:620px;}
-  .stat-row{display:flex; gap:40px; flex-wrap:wrap; margin-top:36px;}
-  .stat .n{font-family:'Manrope'; font-weight:800; font-size:2.6rem; line-height:1;}
-  .stat .l{color:var(--text-muted); font-size:.9rem; max-width:180px;}
+  .stat-row{display:flex; gap:16px; flex-wrap:wrap; margin-top:36px;}
+  .stat{background:var(--surface-soft); border-radius:16px; padding:18px 22px; min-width:170px;}
+  .stat .n{font-family:'Archivo'; font-weight:800; font-size:2.4rem; line-height:1; color:var(--navy);}
+  .stat .l{color:var(--text-muted); font-size:.88rem; max-width:200px; margin-top:4px;}
 
-  .metric-row{display:flex; gap:28px; flex-wrap:wrap; margin-top:8px;}
-  .metric{min-width:150px;}
-  .metric .n{font-family:'Manrope'; font-weight:800; font-size:1.9rem;}
-  .metric .l{color:var(--text-muted); font-size:.88rem;}
+  .metric-row{display:flex; gap:16px; flex-wrap:wrap; margin-top:8px;}
+  .metric{min-width:160px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px 20px;}
+  .metric .n{font-family:'Archivo'; font-weight:800; font-size:1.8rem; color:var(--navy);}
+  .metric .l{color:var(--text-muted); font-size:.86rem;}
 
   .timeline{display:grid; gap:16px; margin-top:28px;}
   .tl-item{display:grid; grid-template-columns:40px 1fr; gap:18px; position:relative;}
-  .tl-dot{width:40px; height:40px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-family:'Manrope'; font-weight:800; display:flex; align-items:center; justify-content:center;}
+  .tl-dot{width:40px; height:40px; border-radius:9999px; background:var(--yellow); color:var(--yellow-ink); font-family:'Archivo'; font-weight:800; display:flex; align-items:center; justify-content:center;}
   .tl-item:not(:last-child)::before{content:""; position:absolute; left:19px; top:40px; bottom:-16px; width:2px; background:var(--border);}
-  .tl-body{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px;}
+  .tl-body{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px 18px;}
   .tl-body h4{margin-bottom:.25em;}
   .tl-body .meta{color:var(--text-muted); font-size:.85rem;}
 
   .team-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-top:20px; max-width:720px;}
-  .team-slot{border:1.5px dashed var(--border); border-radius:12px; padding:20px; text-align:center; color:var(--text-muted);}
+  .team-slot{border:1.5px dashed var(--border); border-radius:16px; padding:20px; text-align:center; color:var(--text-muted);}
 
-  .card{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:16px;}
-  .pill{display:inline-block; font-family:'Manrope'; font-weight:700; font-size:.75rem; padding:3px 10px; border-radius:999px; background:var(--accent-soft); color:var(--warn);}
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px 24px; margin-bottom:16px;}
+  .pill{display:inline-block; font-family:'Archivo'; font-weight:700; font-size:.75rem; padding:4px 12px; border-radius:9999px; background:var(--yellow); color:var(--yellow-ink);}
   table{border-collapse:collapse; width:100%; font-size:.92rem;}
-  th,td{border-bottom:1px solid var(--border); text-align:left; padding:8px 10px; vertical-align:top;}
-  th{font-family:'Manrope'; font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; color:var(--text-muted);}
+  th,td{border-bottom:1px solid var(--border); text-align:left; padding:10px 12px; vertical-align:top;}
+  th{font-family:'Archivo'; font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; color:var(--text-muted);}
   .tablewrap{overflow-x:auto;}
-  details{background:var(--surface); border:1px solid var(--border); border-radius:14px; margin-bottom:12px; padding:4px 22px;}
-  details summary{font-family:'Manrope'; font-weight:700; cursor:pointer; padding:14px 0;}
-  details[open] summary{color:var(--warn);}
+  details{background:var(--surface); border:1px solid var(--border); border-radius:16px; margin-bottom:12px; padding:4px 22px;}
+  details summary{font-family:'Archivo'; font-weight:700; cursor:pointer; padding:14px 0;}
+  details[open] summary{color:var(--navy-2);}
   details .inner{padding-bottom:16px;}
   .sources{font-size:.85rem; color:var(--text-muted);}
-  .sources a{color:var(--link);}
+  .sources a{color:var(--navy-2);}
   .cta-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center;}
-  .btn{font-family:'Manrope'; font-weight:700; text-decoration:none; padding:13px 24px; border-radius:10px; display:inline-block;}
-  .btn-primary{background:var(--accent); color:var(--accent-ink);}
-  .btn-ghost{background:transparent; border:1.5px solid var(--border); color:var(--text);}
-  .status-badge{font-family:'Manrope'; font-weight:700; font-size:.8rem; padding:4px 10px; border-radius:999px; background:var(--accent-soft); color:var(--warn);}
+  .btn{font-family:'Archivo'; font-weight:700; text-decoration:none; padding:13px 26px; border-radius:9999px; display:inline-block;}
+  .btn-primary{background:var(--navy-2); color:#fff;}
+  .btn-ghost{background:transparent; border:1.5px solid var(--border); color:var(--navy);}
+  .status-badge{font-family:'Archivo'; font-weight:700; font-size:.8rem; padding:4px 12px; border-radius:9999px; background:var(--yellow); color:var(--yellow-ink);}
   footer{border-top:1px solid var(--border); padding:28px 0; color:var(--text-muted); font-size:.85rem;}
 
   @media (max-width:640px){
     section{padding:56px 0;}
-    .stat-row, .metric-row{gap:22px;}
+    .stat-row, .metric-row{gap:12px;}
   }
 </style>
 </head>
@@ -88,7 +97,7 @@
 
 <header class="topnav">
   <div class="topnav-inner">
-    <div class="brand"><span class="dot"></span> Sistema Presente</div>
+    <div class="brand"><span class="mark">BA</span> Sistema Presente</div>
     <nav class="tabs" id="navtabs">
       <a href="#pitch" class="active">Pitch</a>
       <a href="#proyecto">Proyecto</a>
@@ -300,7 +309,6 @@
 </footer>
 
 <script>
-  // scroll-spy: resalta el link de nav de la sección visible
   var links = Array.prototype.slice.call(document.querySelectorAll('#navtabs a'));
   var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
   function onScroll(){
