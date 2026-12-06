@@ -101,6 +101,19 @@ nav.tabs a:hover{transform:translateY(-2px);}
 .metric .n{font-family:'DM Sans'; font-weight:800; font-size:1.8rem; color:var(--navy);}
 .metric .l{color:var(--text-muted); font-size:.86rem;}
 
+/* sección "portada": título enorme a la izquierda, explicación de apoyo a la derecha */
+.cover-section .tag-pill{margin-bottom:28px;}
+.cover-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;}
+.cover-title{font-size:clamp(3rem,7vw,5.4rem); line-height:.96; font-weight:800; letter-spacing:-.02em; margin:0 0 28px;}
+.cover-question{font-size:1.2rem; color:var(--text-muted); max-width:420px; margin:0 0 32px;}
+.cover-link{display:inline-flex; align-items:center; gap:9px; font-weight:700; text-decoration:none; color:var(--navy); border-top:1.5px solid var(--navy); padding-top:18px;}
+.cover-link .arrow-icon{display:inline-block; transition:transform .25s ease;}
+.cover-link:hover .arrow-icon{transform:translate(3px,-3px);}
+.cover-right{padding-top:10px;}
+@media (max-width:860px){
+  .cover-grid{grid-template-columns:1fr; gap:32px;}
+}
+
 /* chip de responsable dentro de cada etapa (reemplaza la sección aparte de "Personas") */
 .role-badge{display:inline-flex; align-items:center; gap:7px; font-size:.78rem; font-weight:700; color:var(--navy-2); background:var(--surface-soft); border:1px solid var(--border); border-radius:9999px; padding:5px 13px; margin-bottom:14px;}
 .role-badge::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--yellow); flex:0 0 auto;}
