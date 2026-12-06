@@ -249,6 +249,7 @@ footer{border-top:1px solid var(--border); padding:28px 0; color:var(--text-mute
    mini-demo del producto (formulario del alumno → pantalla de clasificación → asignación de
    responsables), con una transición de fundido+deslizamiento entre cada una. Pensado para contar
    la etapa sin necesidad de leer. Cierra con un callout fijo "Qué produce". */
+.story-visual{width:100%; max-width:380px; margin:0 auto;}
 .story-stage{position:relative; min-height:300px; overflow:hidden;}
 .story-scene{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; opacity:0;}
 .story-scene .scene-label{display:block; font-weight:800; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--navy-2); margin-bottom:14px;}
