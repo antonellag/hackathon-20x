@@ -110,40 +110,42 @@
             <li>Por voz o foto de lo que ya se anota en papel — no hay planilla nueva</li>
           </ul>
         </div>
-        <div class="feature-visual">
+        <div class="feature-visual reveal">
           <div class="mockup">
             <div class="mockup-inner">
-              <div class="mockup-topbar"><span class="mockup-dots"><span></span><span></span><span></span></span>Etapa 0 — Flujo</div>
-              <div class="flow-steps">
-                <div class="flow-step reveal" style="transition-delay:0s">
-                  <div class="flow-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg>
-                  </div>
-                  <div class="flow-label">Formulario histórico escolar</div>
+              <div class="mockup-topbar"><span class="mockup-dots"><span></span><span></span><span></span></span>Etapa 0 — Alumno A.</div>
+              <div class="story-stage">
+                <div class="story-scene scene-1">
+                  <span class="scene-label">Formulario — perfil del alumno</span>
+                  <div class="mockup-field"><span>Salud</span><div class="bar"><span style="width:70%"></span></div></div>
+                  <div class="mockup-field"><span>Cuidado familiar</span><div class="bar"><span style="width:40%"></span></div></div>
+                  <div class="mockup-field"><span>Transporte</span><div class="bar"><span style="width:55%"></span></div></div>
+                  <div class="mockup-field"><span>Situación socioeconómica</span><div class="bar"><span style="width:85%"></span></div></div>
                 </div>
-                <div class="flow-connector" aria-hidden="true"></div>
-                <div class="flow-step reveal" style="transition-delay:.12s">
-                  <div class="flow-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-5M12 20v-10M20 20V7"></path></svg>
+                <div class="story-scene scene-2">
+                  <span class="scene-label">Clasificación automática</span>
+                  <div class="classify-result">
+                    <div class="classify-avatar">A.</div>
+                    <div class="classify-info">
+                      <strong>Alumno A.</strong>
+                      <span>4 factores de riesgo cruzados</span>
+                    </div>
+                    <span class="risk-badge medio">Riesgo medio</span>
                   </div>
-                  <div class="flow-label">Clasificación del alumno</div>
                 </div>
-                <div class="flow-connector" aria-hidden="true"></div>
-                <div class="flow-step reveal" style="transition-delay:.24s">
-                  <div class="flow-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 20c0-3.3 2.5-5.6 5.5-5.6s5.5 2.3 5.5 5.6"></path><circle cx="17.5" cy="8.5" r="2.4"></circle><path d="M15.2 14.7c2.4.2 4.3 2.2 4.3 5.3"></path></svg>
+                <div class="story-scene scene-3">
+                  <span class="scene-label">Asignación de responsables</span>
+                  <div class="org-chain">
+                    <div class="org-node">Alumno A.</div>
+                    <div class="org-line"></div>
+                    <div class="org-node">Representante de seguimiento</div>
+                    <div class="org-line"></div>
+                    <div class="org-node highlight">Equipo zonal</div>
                   </div>
-                  <div class="flow-label">Representantes de seguimiento</div>
-                </div>
-                <div class="flow-connector" aria-hidden="true"></div>
-                <div class="flow-step reveal" style="transition-delay:.36s">
-                  <div class="flow-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"></circle><circle cx="19" cy="6" r="2.2"></circle><circle cx="12" cy="18" r="2.2"></circle><path d="M6.6 7.6 10.4 16.2M17.4 7.6 13.6 16.2"></path></svg>
-                  </div>
-                  <div class="flow-label">Contacto con equipos zonales</div>
                 </div>
               </div>
-              <div class="flow-output reveal" style="transition-delay:.48s">
+              <div class="story-dots" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+              <div class="flow-output">
                 <span class="flow-output-label">Qué produce</span>
                 <p>Una base de datos viva por alumno (riesgo inicial + responsables asignados), que alimenta automáticamente las etapas 2, 3 y 4. Se actualiza, como mínimo, una vez por trimestre.</p>
               </div>
