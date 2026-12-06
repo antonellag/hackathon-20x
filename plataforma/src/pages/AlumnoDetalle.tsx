@@ -1,68 +1,99 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { cases, studentById } from '../data/mock';
-import { Badge, Bar, EmptyState, PageHead, Panel } from '../components/ui';
+import { schoolById, studentById } from '../data/mock';
+import { ETAPA_LABELS } from '../data/types';
+import type { Nota } from '../data/types';
+import { Badge, Card, EmptyState } from '../components/ui';
 
 export function AlumnoDetalle() {
-  const { id } = useParams();
-  const student = studentById(id ?? '');
-  const relatedCases = cases.filter((c) => c.studentId === id);
+  const { schoolId, studentId } = useParams();
+  const student = studentById(studentId ?? '');
+  const school = schoolById(schoolId ?? '');
+  const [notas, setNotas] = useState<Nota[]>(student?.notas ?? []);
+  const [texto, setTexto] = useState('');
 
-  if (!student) {
-    return (
-      <div className="page">
-        <EmptyState>No se encontró el alumno.</EmptyState>
-      </div>
-    );
+  if (!student || !school) {
+    return <EmptyState>No se encontró el alumno.</EmptyState>;
   }
 
+  const addNota = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!texto.trim()) return;
+    setNotas([{ fecha: 'Ahora', autor: 'Vos', texto: texto.trim() }, ...notas]);
+    setTexto('');
+  };
+
   return (
-    <div className="page">
-      <PageHead eyebrow={student.curso} title={student.nombre}>
-        {student.escuela} · {student.distrito}
-      </PageHead>
-
-      <div className="detail-grid">
+    <>
+      <div className="breadcrumb">
+        <Link to="/escuelas">Escuelas</Link><span>/</span>
+        <Link to={`/escuelas/${school.id}`}>{school.nombre}</Link><span>/</span>
+        <span>{student.nombre}</span>
+      </div>
+      <div className="page-title-row">
         <div>
-          <Panel title="Factores detectados">
-            {student.factores.map((f) => (
-              <div key={f.label} style={{ marginBottom: 14 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '.84rem', marginBottom: 6 }}>
-                  <span>{f.label}</span>
-                  <strong>{f.value}%</strong>
-                </div>
-                <Bar value={f.value} />
-              </div>
-            ))}
-          </Panel>
-
-          <Panel title="Casos asociados">
-            {relatedCases.length === 0 ? (
-              <EmptyState>No hay casos abiertos para este alumno.</EmptyState>
-            ) : (
-              <table className="dtable">
-                <thead><tr><th>Disparador</th><th>Causa</th><th>Etapa</th><th></th></tr></thead>
-                <tbody>
-                  {relatedCases.map((c) => (
-                    <tr key={c.id}>
-                      <td>{c.disparador}</td>
-                      <td>{c.causa}</td>
-                      <td><Badge riesgo={c.riesgo}>{c.etapa}</Badge></td>
-                      <td><Link className="btn btn-ghost btn-sm" to={`/casos/${c.id}`}>Ver caso</Link></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </Panel>
+          <h1>{student.nombre}</h1>
+          <div className="sub">{student.curso} · {school.nombre}</div>
         </div>
-
-        <div>
-          <Panel title="Resumen">
-            <p><strong>Riesgo inicial:</strong> <Badge riesgo={student.riesgoInicial}>{student.riesgoInicial}</Badge></p>
-            <p><strong>Ficha:</strong> {student.fichaCompleta ? 'completa' : 'incompleta, falta confirmar causa real'}</p>
-          </Panel>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <Badge riesgo={student.riesgo}>riesgo {student.riesgo}</Badge>
+          <Badge>{ETAPA_LABELS[student.etapaActual]}</Badge>
         </div>
       </div>
-    </div>
+
+      <div className="grid grid-2" style={{ alignItems: 'start' }}>
+        <div>
+          <Card title="Histórico">
+            <ul className="timeline">
+              {student.historial.map((ev, i) => (
+                <li key={i}>
+                  <span className="dot" />
+                  <div><span className="when">{ev.fecha}</span>{ev.texto}</div>
+                </li>
+              ))}
+            </ul>
+          </Card>
+
+          <Card title="Intervenciones">
+            {student.intervenciones.length === 0 ? (
+              <EmptyState>Sin intervenciones registradas.</EmptyState>
+            ) : (
+              student.intervenciones.map((iv, i) => (
+                <div key={i} className="note">
+                  <div className="meta">{iv.fecha} · {iv.tipo} · {iv.responsable}</div>
+                  {iv.descripcion}
+                </div>
+              ))
+            )}
+          </Card>
+        </div>
+
+        <div>
+          <Card title="Causa real">
+            <p>{student.causa}</p>
+          </Card>
+
+          <Card title="Notas de seguimiento">
+            <form onSubmit={addNota} style={{ marginBottom: 14 }}>
+              <div className="field">
+                <label htmlFor="nota">Agregar nota</label>
+                <textarea id="nota" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Escribí una observación de seguimiento…" />
+              </div>
+              <button type="submit" className="btn btn-dark btn-sm">Guardar nota</button>
+            </form>
+            {notas.length === 0 ? (
+              <EmptyState>Todavía no hay notas.</EmptyState>
+            ) : (
+              notas.map((n, i) => (
+                <div key={i} className="note">
+                  <div className="meta">{n.fecha} · {n.autor}</div>
+                  {n.texto}
+                </div>
+              ))
+            )}
+          </Card>
+        </div>
+      </div>
+    </>
   );
 }

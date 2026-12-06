@@ -1,242 +1,89 @@
-import type { Case, SchoolMetrics, Student } from './types';
+import { ETAPA_LABELS, type EtapaKey, type School, type Student, type Tendencia } from './types';
 
-export const ESCUELA = 'Escuela N.° 12 "Almafuerte" — Comuna 7';
-export const DISTRITO = 'Distrito Escolar 7';
+function etapas(d: number, a: number, c: number, i: number, r: number): School['etapas'] {
+  const t = (v: number): Tendencia => (v >= 70 ? 'subiendo' : v >= 50 ? 'estable' : 'bajando');
+  return {
+    deteccion: { valor: d, tendencia: t(d) },
+    alerta: { valor: a, tendencia: t(a) },
+    contacto: { valor: c, tendencia: t(c) },
+    intervencion: { valor: i, tendencia: t(i) },
+    reinsercion: { valor: r, tendencia: t(r) },
+  };
+}
 
-export const students: Student[] = [
-  {
-    id: 'al-001',
-    nombre: 'Lautaro Benítez',
-    curso: '3° "B"',
-    riesgoInicial: 'alto',
-    fichaCompleta: true,
-    escuela: ESCUELA,
-    distrito: DISTRITO,
-    factores: [
-      { label: 'Salud', value: 70 },
-      { label: 'Cuidado familiar', value: 40 },
-      { label: 'Transporte', value: 55 },
-      { label: 'Situación socioeconómica', value: 85 },
-    ],
-  },
-  {
-    id: 'al-002',
-    nombre: 'Milagros Acuña',
-    curso: '2° "A"',
-    riesgoInicial: 'medio',
-    fichaCompleta: true,
-    escuela: ESCUELA,
-    distrito: DISTRITO,
-    factores: [
-      { label: 'Salud', value: 20 },
-      { label: 'Cuidado familiar', value: 75 },
-      { label: 'Transporte', value: 30 },
-      { label: 'Situación socioeconómica', value: 50 },
-    ],
-  },
-  {
-    id: 'al-003',
-    nombre: 'Joaquín Paredes',
-    curso: '5° "C"',
-    riesgoInicial: 'bajo',
-    fichaCompleta: true,
-    escuela: ESCUELA,
-    distrito: DISTRITO,
-    factores: [
-      { label: 'Salud', value: 10 },
-      { label: 'Cuidado familiar', value: 15 },
-      { label: 'Transporte', value: 20 },
-      { label: 'Situación socioeconómica', value: 25 },
-    ],
-  },
-  {
-    id: 'al-004',
-    nombre: 'Abril Quiroga',
-    curso: '1° "D"',
-    riesgoInicial: 'medio',
-    fichaCompleta: false,
-    escuela: ESCUELA,
-    distrito: DISTRITO,
-    factores: [
-      { label: 'Salud', value: 35 },
-      { label: 'Cuidado familiar', value: 20 },
-      { label: 'Transporte', value: 60 },
-      { label: 'Situación socioeconómica', value: 45 },
-    ],
-  },
-  {
-    id: 'al-005',
-    nombre: 'Franco Ibáñez',
-    curso: '4° "A"',
-    riesgoInicial: 'alto',
-    fichaCompleta: true,
-    escuela: ESCUELA,
-    distrito: DISTRITO,
-    factores: [
-      { label: 'Salud', value: 25 },
-      { label: 'Cuidado familiar', value: 30 },
-      { label: 'Transporte', value: 40 },
-      { label: 'Situación socioeconómica', value: 90 },
-    ],
-  },
-  {
-    id: 'al-006',
-    nombre: 'Catalina Rojas',
-    curso: '3° "B"',
-    riesgoInicial: 'bajo',
-    fichaCompleta: true,
-    escuela: ESCUELA,
-    distrito: DISTRITO,
-    factores: [
-      { label: 'Salud', value: 15 },
-      { label: 'Cuidado familiar', value: 10 },
-      { label: 'Transporte', value: 20 },
-      { label: 'Situación socioeconómica', value: 20 },
-    ],
-  },
+export const schools: School[] = [
+  { id: 'sc-21', nombre: 'Escuela N.° 21 "San Martín"', comuna: 'Comuna 4', distrito: 'Distrito Escolar 4', totalAlumnos: 410, ausentismo: 24.8, ausentismoTendencia: 'bajando', etapas: etapas(58, 44, 39, 35, 41) },
+  { id: 'sc-4', nombre: 'Escuela N.° 4 "Sarmiento"', comuna: 'Comuna 8', distrito: 'Distrito Escolar 8', totalAlumnos: 365, ausentismo: 22.4, ausentismoTendencia: 'bajando', etapas: etapas(63, 52, 48, 44, 50) },
+  { id: 'sc-12', nombre: 'Escuela N.° 12 "Almafuerte"', comuna: 'Comuna 7', distrito: 'Distrito Escolar 7', totalAlumnos: 388, ausentismo: 19.6, ausentismoTendencia: 'subiendo', etapas: etapas(74, 71, 68, 64, 68) },
+  { id: 'sc-9', nombre: 'Escuela N.° 9 "Belgrano"', comuna: 'Comuna 5', distrito: 'Distrito Escolar 5', totalAlumnos: 340, ausentismo: 15.1, ausentismoTendencia: 'subiendo', etapas: etapas(85, 81, 79, 75, 76) },
+  { id: 'sc-33', nombre: 'Escuela N.° 33 "Rivadavia"', comuna: 'Comuna 1', distrito: 'Distrito Escolar 1', totalAlumnos: 295, ausentismo: 27.3, ausentismoTendencia: 'bajando', etapas: etapas(49, 38, 33, 29, 34) },
+  { id: 'sc-18', nombre: 'Escuela N.° 18 "Moreno"', comuna: 'Comuna 9', distrito: 'Distrito Escolar 9', totalAlumnos: 322, ausentismo: 17.9, ausentismoTendencia: 'estable', etapas: etapas(77, 73, 70, 66, 70) },
+  { id: 'sc-27', nombre: 'Escuela N.° 27 "Alberdi"', comuna: 'Comuna 12', distrito: 'Distrito Escolar 12', totalAlumnos: 356, ausentismo: 21.2, ausentismoTendencia: 'estable', etapas: etapas(66, 60, 55, 50, 54) },
+  { id: 'sc-6', nombre: 'Escuela N.° 6 "Mitre"', comuna: 'Comuna 15', distrito: 'Distrito Escolar 15', totalAlumnos: 301, ausentismo: 13.4, ausentismoTendencia: 'subiendo', etapas: etapas(88, 85, 83, 80, 81) },
 ];
 
-export const cases: Case[] = [
-  {
-    id: 'cs-101',
-    studentId: 'al-001',
-    disparador: 'Patrón: 3 faltas en 30 días',
-    causa: 'Económica / trabajo',
-    riesgo: 'alto',
-    etapa: 'intervencion',
-    responsable: 'Promotor de Educación',
-    slaHoras: 240, // 10 días hábiles
-    horasTranscurridas: 96,
-    contactoRealizado: true,
-    abiertoHace: 'hace 4 días',
-    escuela: ESCUELA,
-    distrito: DISTRITO,
-    historial: [
-      { fecha: 'Día 0', texto: 'Sistema abre el caso automáticamente por patrón de faltas.' },
-      { fecha: 'Día 1', texto: 'Preceptor contacta a la familia dentro de las 48hs y registra causa: económica/trabajo.' },
-      { fecha: 'Día 2', texto: 'Sistema asigna riesgo alto y deriva a Promotor de Educación.' },
-      { fecha: 'Día 4', texto: 'Promotor de Educación agenda visita domiciliaria.' },
-    ],
-  },
-  {
-    id: 'cs-102',
-    studentId: 'al-002',
-    disparador: 'Falta sin aviso previo',
-    causa: 'Cuidado familiar',
-    riesgo: 'medio',
-    etapa: 'deteccion',
-    responsable: 'Preceptor',
-    slaHoras: 48,
-    horasTranscurridas: 18,
-    contactoRealizado: false,
-    abiertoHace: 'hace 18 horas',
-    escuela: ESCUELA,
-    distrito: DISTRITO,
-    historial: [
-      { fecha: 'Hoy', texto: 'Sistema abre el caso automáticamente: falta sin aviso previo.' },
-    ],
-  },
-  {
-    id: 'cs-103',
-    studentId: 'al-004',
-    disparador: 'Patrón: faltas concentradas los lunes',
-    causa: 'Sin registrar',
-    riesgo: 'medio',
-    etapa: 'deteccion',
-    responsable: 'Preceptor',
-    slaHoras: 48,
-    horasTranscurridas: 51,
-    contactoRealizado: false,
-    abiertoHace: 'hace 2 días',
-    escuela: ESCUELA,
-    distrito: DISTRITO,
-    historial: [
-      { fecha: 'Día 0', texto: 'Sistema abre el caso automáticamente por patrón (mismo día de la semana).' },
-    ],
-  },
-  {
-    id: 'cs-104',
-    studentId: 'al-005',
-    disparador: 'Riesgo alto sostenido, sin mejora en 4 semanas',
-    causa: 'Violencia / convivencia',
-    riesgo: 'alto',
-    etapa: 'escalado',
-    responsable: 'Dirección / supervisión',
-    slaHoras: 48,
-    horasTranscurridas: 40,
-    contactoRealizado: true,
-    abiertoHace: 'hace 5 semanas',
-    escuela: ESCUELA,
-    distrito: DISTRITO,
-    historial: [
-      { fecha: 'Semana 1', texto: 'Caso abierto, causa registrada: violencia/convivencia.' },
-      { fecha: 'Semana 2', texto: 'Derivado a equipo de orientación + protocolo de convivencia.' },
-      { fecha: 'Semana 4', texto: 'Revisión: sin mejora en la asistencia.' },
-      { fecha: 'Semana 5', texto: 'Escala a dirección de la escuela + supervisión distrital.' },
-    ],
-  },
-  {
-    id: 'cs-105',
-    studentId: 'al-006',
-    disparador: 'Vuelta tras ausencia de 18 días',
-    causa: 'Salud',
-    riesgo: 'bajo',
-    etapa: 'reinsercion',
-    responsable: 'Orientador',
-    slaHoras: 0,
-    horasTranscurridas: 0,
-    contactoRealizado: true,
-    abiertoHace: 'semana 2 de seguimiento',
-    escuela: ESCUELA,
-    distrito: DISTRITO,
-    historial: [
-      { fecha: 'Semana 1', texto: 'Reunión de regreso con la familia: causa de salud resuelta.' },
-      { fecha: 'Semana 1', texto: 'Plan de nivelación generado a partir de la planificación del profesor.' },
-      { fecha: 'Semana 2', texto: 'Chequeo semanal: asistencia estable.' },
-    ],
-  },
-  {
-    id: 'cs-106',
-    studentId: 'al-003',
-    disparador: 'Patrón: 3 faltas en 30 días',
-    causa: 'Desconexión / falta de motivación',
-    riesgo: 'bajo',
-    etapa: 'resuelto',
-    responsable: 'Red de mentores',
-    slaHoras: 120,
-    horasTranscurridas: 110,
-    contactoRealizado: true,
-    abiertoHace: 'cerrado hace 3 semanas',
-    escuela: ESCUELA,
-    distrito: DISTRITO,
-    historial: [
-      { fecha: 'Semana 1', texto: 'Derivado a red de mentores pares por desconexión.' },
-      { fecha: 'Semana 3', texto: 'Asistencia recuperada, causa resuelta. Caso cerrado.' },
-    ],
-  },
+const CAUSAS = ['Salud', 'Cuidado familiar', 'Económica / trabajo', 'Desconexión / falta de motivación', 'Violencia / convivencia', 'Transporte / distancia', 'Sin registrar'];
+const NOMBRES = [
+  'Lautaro Benítez', 'Milagros Acuña', 'Joaquín Paredes', 'Abril Quiroga', 'Franco Ibáñez', 'Catalina Rojas',
+  'Valentina Sosa', 'Bautista Gómez', 'Priscila Juárez', 'Tomás Herrera', 'Agustina Leiva', 'Nicolás Vega',
 ];
+const CURSOS = ['1° "A"', '1° "B"', '2° "A"', '3° "B"', '4° "A"', '5° "C"'];
 
-export const schoolMetrics: SchoolMetrics = {
-  escuela: ESCUELA,
-  distrito: DISTRITO,
-  ausentismo: 19.6,
-  causaRegistrada: 71,
-  tiempoPrimerContacto: 41,
-  resolucion4sem: 68,
-  recaida: 12,
-};
+function buildStudents(schoolId: string, count: number, seedOffset: number): Student[] {
+  const list: Student[] = [];
+  for (let i = 0; i < count; i++) {
+    const idx = (i + seedOffset) % NOMBRES.length;
+    const riesgoPool: ('bajo' | 'medio' | 'alto')[] = ['alto', 'medio', 'medio', 'bajo'];
+    const riesgo = riesgoPool[(i + seedOffset) % riesgoPool.length];
+    const etapaPool: EtapaKey[] = ['deteccion', 'alerta', 'contacto', 'intervencion', 'reinsercion'];
+    const etapaActual = etapaPool[(i + seedOffset * 2) % etapaPool.length];
+    const causa = CAUSAS[(i + seedOffset) % CAUSAS.length];
+    list.push({
+      id: `${schoolId}-al-${i + 1}`,
+      schoolId,
+      nombre: NOMBRES[idx],
+      curso: CURSOS[(i + seedOffset) % CURSOS.length],
+      riesgo,
+      ausentismo: 12 + ((i * 7 + seedOffset * 3) % 30),
+      etapaActual,
+      causa,
+      historial: [
+        { fecha: 'Hace 5 semanas', texto: 'Sistema detecta patrón de faltas y genera ficha de riesgo automáticamente.' },
+        { fecha: 'Hace 4 semanas', texto: `Preceptor confirma causa real: ${causa.toLowerCase()}.` },
+        { fecha: 'Hace 2 semanas', texto: `Caso avanza a etapa de ${ETAPA_LABELS[etapaActual].toLowerCase()}.` },
+      ],
+      intervenciones: [
+        { fecha: 'Hace 3 semanas', tipo: 'Contacto familiar', responsable: 'Preceptor', descripcion: 'Llamado telefónico a la familia, se acuerda seguimiento semanal.' },
+        { fecha: 'Hace 1 semana', tipo: 'Derivación', responsable: 'Orientador', descripcion: 'Derivado a equipo de orientación para evaluación de causa y plan de acompañamiento.' },
+      ],
+      notas: [
+        { fecha: 'Hace 6 días', autor: 'Orientador', texto: 'Familia receptiva, se coordina visita domiciliaria para la próxima semana.' },
+      ],
+    });
+  }
+  return list;
+}
 
-export const districtMetrics: SchoolMetrics[] = [
-  schoolMetrics,
-  { escuela: 'Escuela N.° 4 "Sarmiento"', distrito: DISTRITO, ausentismo: 22.4, causaRegistrada: 58, tiempoPrimerContacto: 55, resolucion4sem: 61, recaida: 15 },
-  { escuela: 'Escuela N.° 9 "Belgrano"', distrito: DISTRITO, ausentismo: 15.1, causaRegistrada: 83, tiempoPrimerContacto: 32, resolucion4sem: 76, recaida: 8 },
-  { escuela: 'Escuela N.° 21 "San Martín"', distrito: DISTRITO, ausentismo: 24.8, causaRegistrada: 49, tiempoPrimerContacto: 63, resolucion4sem: 54, recaida: 19 },
-];
+export const students: Student[] = schools.flatMap((s, i) => buildStudents(s.id, 6 + (i % 3), i));
+
+export function schoolById(id: string): School | undefined {
+  return schools.find((s) => s.id === id);
+}
+
+export function studentsBySchool(schoolId: string): Student[] {
+  return students.filter((s) => s.schoolId === schoolId);
+}
 
 export function studentById(id: string): Student | undefined {
   return students.find((s) => s.id === id);
 }
 
-export function caseById(id: string): Case | undefined {
-  return cases.find((c) => c.id === id);
+export function cabaAverage(key: EtapaKey) {
+  const vals = schools.map((s) => s.etapas[key].valor);
+  return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+}
+
+export function cabaAusentismo() {
+  const vals = schools.map((s) => s.ausentismo);
+  return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1));
 }

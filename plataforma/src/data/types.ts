@@ -1,81 +1,63 @@
 export type Riesgo = 'bajo' | 'medio' | 'alto';
 
-export type Role =
-  | 'preceptor'
-  | 'orientador'
-  | 'director'
-  | 'promotor'
-  | 'supervision';
+export type EtapaKey = 'deteccion' | 'alerta' | 'contacto' | 'intervencion' | 'reinsercion';
 
-export interface RiskFactor {
-  label: string;
-  value: number; // 0-100, completitud / intensidad del factor
+export const ETAPA_LABELS: Record<EtapaKey, string> = {
+  deteccion: 'Detección',
+  alerta: 'Alerta',
+  contacto: 'Contacto',
+  intervencion: 'Intervención',
+  reinsercion: 'Reinserción',
+};
+
+export const ETAPA_ORDER: EtapaKey[] = ['deteccion', 'alerta', 'contacto', 'intervencion', 'reinsercion'];
+
+export type Tendencia = 'subiendo' | 'bajando' | 'estable';
+
+export interface EtapaProgreso {
+  valor: number; // 0-100, % de casos resueltos en tiempo en esa etapa
+  tendencia: Tendencia;
 }
 
-export interface Student {
+export interface School {
   id: string;
   nombre: string;
-  curso: string;
-  riesgoInicial: Riesgo;
-  factores: RiskFactor[];
-  fichaCompleta: boolean;
-  escuela: string;
+  comuna: string;
   distrito: string;
+  totalAlumnos: number;
+  ausentismo: number;
+  ausentismoTendencia: Tendencia;
+  etapas: Record<EtapaKey, EtapaProgreso>;
 }
 
-export type CausaReal =
-  | 'Salud'
-  | 'Cuidado familiar'
-  | 'Económica / trabajo'
-  | 'Desconexión / falta de motivación'
-  | 'Violencia / convivencia'
-  | 'Transporte / distancia'
-  | 'Otra'
-  | 'Sin registrar';
-
-export type EtapaCaso =
-  | 'deteccion'      // Etapa 2 — recién abierto
-  | 'intervencion'   // Etapa 3 — derivado
-  | 'reinsercion'    // Etapa 4 — volvió, en seguimiento
-  | 'resuelto'
-  | 'escalado';
-
-export type Responsable =
-  | 'Preceptor'
-  | 'Orientador'
-  | 'Promotor de Educación'
-  | 'Red de mentores'
-  | 'Salud pública'
-  | 'Dirección / supervisión';
-
-export interface CaseEvent {
+export interface HistorialEvent {
   fecha: string;
   texto: string;
 }
 
-export interface Case {
-  id: string;
-  studentId: string;
-  disparador: string;
-  causa: CausaReal;
-  riesgo: Riesgo;
-  etapa: EtapaCaso;
-  responsable: Responsable;
-  slaHoras: number;
-  horasTranscurridas: number;
-  contactoRealizado: boolean;
-  abiertoHace: string;
-  historial: CaseEvent[];
-  escuela: string;
-  distrito: string;
+export interface Intervencion {
+  fecha: string;
+  tipo: string;
+  responsable: string;
+  descripcion: string;
 }
 
-export interface SchoolMetrics {
-  escuela: string;
-  distrito: string;
+export interface Nota {
+  fecha: string;
+  autor: string;
+  texto: string;
+}
+
+export interface Student {
+  id: string;
+  schoolId: string;
+  nombre: string;
+  curso: string;
+  riesgo: Riesgo;
   ausentismo: number;
-  causaRegistrada: number;
-  tiempoPrimerContacto: number;
-  resolucion4sem: number;
-  recaida: number;
+  etapaActual: EtapaKey;
+  causa: string;
+  historial: HistorialEvent[];
+  intervenciones: Intervencion[];
+  notas: Nota[];
 }

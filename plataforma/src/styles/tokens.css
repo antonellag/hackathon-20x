@@ -1,24 +1,27 @@
-/* Misma identidad visual que el sitio de presentación: DM Sans, navy/amarillo GCBA, pill radius. */
+/* Lenguaje visual minimalista, inspirado en dashboards tipo "appointment overview": fondo lavanda suave, tarjetas blancas muy redondeadas, rail de íconos, acentos puntuales de amarillo GCBA. */
 :root{
-  --bg:#f5f8fb;
-  --surface:#ffffff;
-  --surface-soft:#edf4ff;
-  --navy:#08202f;
-  --navy-2:#1d3343;
-  --text-muted:#51606c;
-  --border:#e2e8ee;
-  --yellow:#f0bf4c;
-  --yellow-ink:#08202f;
-  --green-bg:#e3f3e8; --green-ink:#1e7a37;
+  --page-bg: #e3dff6;
+  --shell-bg: #f6f5fa;
+  --surface: #ffffff;
+  --surface-soft: #f3f2f8;
+  --ink: #151319;
+  --ink-soft: #6b6878;
+  --ink-faint: #9b98a8;
+  --border: #ece9f4;
+  --yellow: #f0bf4c;
+  --yellow-ink: #151319;
+  --green-bg:#e1f5e6; --green-ink:#1f7a3c;
   --amber-bg:#fdf0d4; --amber-ink:#8a5a00;
-  --red-bg:#fbe1df; --red-ink:#b3261e;
-  --sidebar-w:248px;
+  --red-bg:#fde3e1; --red-ink:#b3261e;
+  --radius-xl: 32px;
+  --radius-lg: 22px;
+  --radius-md: 14px;
   color-scheme: light;
 }
 *{box-sizing:border-box;}
 html,body,#root{height:100%;}
-body{margin:0; background:var(--bg); color:var(--navy); font-family:'DM Sans', system-ui, sans-serif; font-size:15px; line-height:1.5;}
-h1,h2,h3,h4{font-family:'DM Sans', system-ui, sans-serif; font-weight:800; margin:0 0 .4em; color:var(--navy);}
+body{margin:0; background:var(--page-bg); color:var(--ink); font-family:'DM Sans', system-ui, sans-serif; font-size:15px; line-height:1.5;}
+h1,h2,h3,h4{font-family:'DM Sans', system-ui, sans-serif; font-weight:800; margin:0 0 .4em; color:var(--ink);}
 p{margin:0 0 .8em;}
-a{color:var(--navy-2);}
+a{color:var(--ink); text-decoration:none;}
 button{font-family:inherit;}
