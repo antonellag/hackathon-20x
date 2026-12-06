@@ -245,31 +245,68 @@ footer{border-top:1px solid var(--border); padding:28px 0; color:var(--text-mute
 .mockup-field .bar{flex:0 0 auto; width:110px; height:6px; border-radius:9999px; background:var(--border); position:relative; overflow:hidden;}
 .mockup-field .bar > span{position:absolute; inset:0; border-radius:9999px; background:var(--navy-2);}
 
-/* etapa 0: un único diagrama (no escenas que se suceden) con los 4 elementos del flujo —
-   formulario → clasificación → representante → equipo zonal — todos visibles a la vez,
-   cada uno con un ícono y una etiqueta unida por una línea guía corta (técnica tipo callout),
-   conectados entre sí por una línea vertical con un punto que pulsa. Pensado para leerse de
-   un vistazo, sin necesidad de texto largo. Cierra con un callout fijo "Qué produce". */
+/* mockup de etapa 0: 3 escenas ilustradas que se suceden solas dentro del mismo mockup, a modo de
+   mini-demo del producto (formulario del alumno → pantalla de clasificación → asignación de
+   responsables), con una transición de fundido+deslizamiento entre cada una. Pensado para contar
+   la etapa sin necesidad de leer. Cierra con un callout fijo "Qué produce". */
 .story-visual{width:100%; max-width:380px; margin:0 auto;}
-.story-diagram{display:flex; flex-direction:column; align-items:stretch;}
-.diagram-node{display:flex; align-items:center; gap:16px;}
-.diagram-icon{flex:0 0 auto; width:56px; height:56px; color:var(--navy-2);}
-.diagram-icon svg{width:100%; height:100%; display:block;}
-.diagram-callout{display:flex; align-items:center; gap:10px; min-width:0;}
-.callout-line{flex:0 0 auto; width:22px; height:1px; background:var(--border);}
-.callout-text{font-size:.86rem; font-weight:700; color:var(--navy);}
-.icon-chain-line{position:relative; width:2px; height:24px; background:var(--border); flex:0 0 auto; margin-left:27px;}
+.story-stage{position:relative; min-height:300px; overflow:hidden;}
+.story-scene{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; opacity:0;}
+.story-scene .scene-label{display:block; font-weight:800; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--navy-2); margin-bottom:14px;}
+.story-scene.scene-1{animation:scene-1 13.5s ease-in-out infinite;}
+.story-scene.scene-2{animation:scene-2 13.5s ease-in-out infinite;}
+.story-scene.scene-3{animation:scene-3 13.5s ease-in-out infinite;}
+@keyframes scene-1{
+  0%{opacity:0; transform:translateX(16px);}
+  4%,29%{opacity:1; transform:translateX(0);}
+  33%{opacity:0; transform:translateX(-16px);}
+  100%{opacity:0;}
+}
+@keyframes scene-2{
+  0%,33%{opacity:0; transform:translateX(16px);}
+  37%,62%{opacity:1; transform:translateX(0);}
+  66%{opacity:0; transform:translateX(-16px);}
+  100%{opacity:0;}
+}
+@keyframes scene-3{
+  0%,66%{opacity:0; transform:translateX(16px);}
+  70%,95%{opacity:1; transform:translateX(0);}
+  100%{opacity:0; transform:translateX(-16px);}
+}
+
+/* escenas 1 y 2: ilustración SVG única centrada, sin chrome de UI (ni cards ni badges) */
+.scene-illustration{width:100%; max-width:210px; margin:0 auto; color:var(--navy-2);}
+.scene-illustration svg{width:100%; height:auto; display:block;}
+
+/* escena 3: cadena alumno → representante → equipo zonal, como pictogramas unidos por una línea
+   animada (sin chips ni fondos de card) */
+.icon-chain{display:flex; flex-direction:column; align-items:center; gap:0;}
+.icon-chain-node{display:flex; flex-direction:column; align-items:center; gap:8px;}
+.icon-chain-node svg{width:64px; height:auto; color:var(--navy-2); flex:0 0 auto;}
+.icon-chain-node .caption{font-size:.78rem; font-weight:700; color:var(--navy); text-align:center;}
+.icon-chain-line{position:relative; width:2px; height:22px; background:var(--border); flex:0 0 auto;}
 .icon-chain-line::after{content:""; position:absolute; top:0; left:50%; width:7px; height:7px; border-radius:50%; background:var(--yellow); transform:translateX(-50%); animation:dot-pulse-y 1.8s ease-in-out infinite;}
 @keyframes dot-pulse-y{0%{top:0%; opacity:0;}12%{opacity:1;}88%{opacity:1;}100%{top:100%; opacity:0;}}
 
-.flow-output{margin-top:20px; padding-top:16px; border-top:1px solid var(--border);}
+/* indicador de progreso de las 3 escenas, sincronizado con las mismas animaciones */
+.story-dots{display:flex; gap:6px; justify-content:center; margin-top:14px;}
+.story-dots span{width:6px; height:6px; border-radius:50%; background:var(--border);}
+.story-dots .d1{animation:dot-1 13.5s ease-in-out infinite;}
+.story-dots .d2{animation:dot-2 13.5s ease-in-out infinite;}
+.story-dots .d3{animation:dot-3 13.5s ease-in-out infinite;}
+@keyframes dot-1{0%,29%{background:var(--yellow);}33%,100%{background:var(--border);}}
+@keyframes dot-2{0%,33%{background:var(--border);}37%,62%{background:var(--yellow);}66%,100%{background:var(--border);}}
+@keyframes dot-3{0%,66%{background:var(--border);}70%,95%{background:var(--yellow);}100%{background:var(--border);}}
+
+.flow-output{margin-top:18px; padding-top:16px; border-top:1px solid var(--border);}
 .flow-output-label{display:block; font-weight:800; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--navy-2); margin-bottom:6px;}
 .flow-output p{font-size:.86rem; color:var(--navy); margin:0; max-width:none;}
 
-@media (max-width:560px){
-  .diagram-icon{width:46px; height:46px;}
-  .icon-chain-line{margin-left:22px;}
-  .callout-text{font-size:.8rem;}
+@media (prefers-reduced-motion: reduce){
+  .story-scene{position:static; opacity:1 !important; transform:none !important; margin-bottom:18px;}
+  .story-scene:last-child{margin-bottom:0;}
+  .story-stage{min-height:0;}
+  .story-dots{display:none;}
 }
 
 /* mockup etapa 1: resumen mensual tipo chat, con confirmación de la familia */
